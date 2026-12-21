@@ -8,7 +8,7 @@ S1, S2 = ROOT + 'sim_core/', ROOT + 'sim_checks/'
 C = {'blue': '#257de0', 'orange': '#f47230', 'aqua': '#00b894', 'yellow': '#f2a600', 'ink': '#1f1f1f', 'grey': '#8a8a8a', 'grid': '#e6e6e6'}
 plt.rcParams.update({'font.size': 9, 'axes.edgecolor': C['grey'], 'axes.labelcolor': C['ink'], 'xtick.color': C['grey'], 'ytick.color': C['grey'],
                      'axes.spines.top': False, 'axes.spines.right': False, 'font.family': 'serif'})
-MAIN = ['L1', 'L2b', 'L4', 'L5', 'L6', 'L3b']; LAB = {l: f'G{i+1}' for i, l in enumerate(MAIN)}
+MAIN = ['L1', 'L2b', 'L4', 'L5', 'L6', 'L3b']; LAB = {l: f'BC{i+1}' for i, l in enumerate(MAIN)}
 def rows(fn, law): return json.load(open(fn))['rows'][law]
 def arr(R, k): return np.array([r[k] for r in R])
 def ms(v): return v.mean(), v.std(ddof=1) / np.sqrt(len(v))
@@ -56,10 +56,10 @@ L = [r'\begin{tabular}{llcccccc}', r'\toprule', r' & & & \multicolumn{3}{c}{with
      r'Model & & $\delta^*$ & Rank 2 & Full & Oracle & Full & Oracle \\', r'\midrule']; out['t5'] = {}
 for g, nm in GD.items():
     R = d[g]; A = {k: arr(R, k) for k in ['rank 2, no cal', 'unrestricted, no cal', 'oracle (no cal)', 'unrestricted, cal', 'oracle (cal)']}; out['t5'][g] = {k: float(v.mean()) for k, v in A.items()}
-    L.append(f"H{g[1]} & {nm} & {lm.dstar(stage1c.GEN[g]):.3f} & " + ' & '.join(f3(v.mean()) for v in A.values()) + r' \\')
+    L.append(f"NC{g[1]} & {nm} & {lm.dstar(stage1c.GEN[g]):.3f} & " + ' & '.join(f3(v.mean()) for v in A.values()) + r' \\')
 L += [r'\bottomrule', r'\end{tabular}']; open('tab/nocal.tex', 'w').write('\n'.join(L))
 # ---- Table 6: NUTS vs MAP
-R = json.load(open(S2 + 'nuts_all.json')); NM = {'L1': 'G1', 'L4': 'G3', 'L6': 'G5', 'L3b': 'G6'}
+R = json.load(open(S2 + 'nuts_all.json')); NM = {'L1': 'BC1', 'L4': 'BC3', 'L6': 'BC5', 'L3b': 'BC6'}
 L = [r'\begin{tabular}{lccccccc}', r'\toprule', r'Model & Data set & Diag & Full (MAP) & Full (posterior) & Oracle & $\max\hat R$ & min ESS \\', r'\midrule']
 for r in R:
     rh = max(v['rhat_max'] for v in r['diag'].values()); es = min(v['ess_min'] for v in r['diag'].values())
