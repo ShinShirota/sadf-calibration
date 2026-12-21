@@ -44,6 +44,7 @@ The first group has descriptive names; the second group keeps the names of the w
 | `stage41` | Simulation of shared structure and combination on layouts 2 and 3 (`run_layout.py`, `sum_layout.py`, `tab_layouts.py`) |
 | `stage42` | Larger simulations without calibration data and with a deviating data set (`nocal_more.py`, `miscal_sim.py`, `readingb_sim.py`, `tab42.py`) |
 | `stage43` | Predictive intervals rescaled by leave-one-out residuals (`recal.py`, `tab_cov.py`) |
+| `stage44` | Figures 4-6 (`figs.py`) |
 
 The notes `SADF_*_note_*.md` in the stage folders record what was done and found at each step.
 
@@ -52,9 +53,9 @@ The notes `SADF_*_note_*.md` in the stage folders record what was done and found
 | Paper | Code |
 |---|---|
 | Bias covariances BC1, ..., BC6 of the simulations (G1, ..., G6 in the scripts and stored results; renamed in the tables by `paper/rename_models.py`) | `L1`, `L2b`, `L4`, `L5`, `L6`, `L3b` (`sim_core/stage2.py`) |
-| Violated assumptions (Table 16) | `L6J`, `L4J` (calibration bias), `L6rb.1`, `L6rb.6` (bias range) |
-| Models NC1, ..., NC5 without calibration data (Table 6) | `G1`, ..., `G5` in `sim_core/stage1c.py` |
-| Outside the model family (Tables 9, 15): lambda = 0.3, lambda = 0.5, bias SD varies, step, bumps | `H5`, `H2`, `H3`, `H4`, `H6` (`sim_outside/harm.py`) |
+| Violated assumptions (Table 13) | `L6J`, `L4J` (calibration bias), `L6rb.1`, `L6rb.6` (bias range) |
+| Models NC1, ..., NC5 without calibration data (Table 10) | `G1`, ..., `G5` in `sim_core/stage1c.py` |
+| Outside the model family (Tables 3, 12): lambda = 0.3, lambda = 0.5, bias SD varies, step, bumps | `H5`, `H2`, `H3`, `H4`, `H6` (`sim_outside/harm.py`) |
 | Diag, Common, Full, S1 + cal, Full without calibration data | `M1`, `M2`, `M4`, `1+J`, `M4nc` |
 | Calibration data alone | `J`, `Calibration only`, `cal` |
 | Combination per data set / per day; shared | `mean/1`, `mean/day`; `mean/20`, `mean/pooled` |
@@ -66,23 +67,24 @@ The result files in `app_colorado/` keep the file names of `app_alabama/` (`cvda
 | Item (draft of 21 December 2026) | File in `paper/tab/` | Stored results | Produced by | Written by |
 |---|---|---|---|---|
 | Table 1 (causes and protections), Figure 1 (workflow) | typed in the manuscript | | | |
-| Table 2 (models), Figure 2 (design) | `models.tex` | none | | `paper/gen.py` |
-| Table 3 (main), Figure 3 | `main.tex` | `sim_core/s2_A_m20_d{1,2,3}.json` | `sim_core/run_all.sh` | `paper/gen.py` |
-| Table 4 (number of calibration points, Common) | `mcal.tex` | `sim_core/s2_B_m{10,50}_d1.json`, `s2_A_m20_d1.json`, `audit/c_m*.json` | `sim_core/run_all.sh`, `audit/common_sim.py` | `audit/sum_common.py`, `audit/tab_mcal.py` |
-| Table 16 (violated assumptions, Appendix B) | `violate.tex` | `sim_core/s2_C_m20_d1.json` | `sim_core/run_all.sh` | `paper/gen.py` |
-| Table 5 (without calibration data, T replicates) | `nocalT.tex` | `stage42/nc_*.json` | `stage42/nocal_more.py` | `stage42/tab42.py` |
-| Table 6 (without calibration data, single field) | `nocal.tex` | `sim_core/s1c_m20_d1.json`, `sim_checks/ms.json`, `nc.json` | `sim_core/stage1c.py`, `sim_checks/rank2ms.py`, `failfix.py` | `paper/gen.py` |
-| Table 7 (check of a candidate) | `caltest.tex` | `stage21/ts_*.json` | `stage21/joint_sim.py test` | `stage22/tab_new.py` |
-| Table 8 (deviating data set) | `miscal.tex` | `stage42/mc_*.json`, `mb_*.json` | `stage42/miscal_sim.py`, `readingb_sim.py` | `stage42/tab42.py` |
-| Table 9 (shared structure and combination) | `simshared.tex` | `stage19/s{m}_{model}.json` | `stage19/shared_sim.py` | `stage22/tab_new.py` |
-| Tables 10, 11 (application, 73 days) | `new73.tex`, `new73d.tex` | `stage18/f73_*.json`, `audit/recs_*.pkl`, `app_*/rk_2022.json` | `stage18/full73.py` | `stage18/eval73.py`, `stage22/tab_new.py` |
-| Table 12 (coverage) | `coverage.tex` | `stage20/coverage_*.json`, `stage43/recal_*.json` | `stage20/coverage_new.py`, `stage43/recal.py` | `stage43/tab_cov.py` |
-| Table 13 (without stations) | `nostation.tex` | `stage13/` | `stage13/nocal_real.py` | `stage22/tab_new.py` (numbers from `stage13/eval_nocal.py`, `eval_sparse_centred.py`) |
-| Table 14 (days not used in developing the procedure) | `confirm.tex` | `stage26/` | `stage26/confirm.py` | `stage26/confirm_eval.py`, `stage22/tab_extra.py` |
-| Table 15 (layouts 2 and 3) | `layouts.tex` | `stage41/s{m}_{model}_d{2,3}.json` | `stage41/run_layout.py` | `stage41/sum_layout.py`, `tab_layouts.py` |
-| Table 17 (posterior mean) | `nuts.tex` | `sim_checks/nuts_all.json` | `sim_checks/nuts.py` | `paper/gen.py` |
-| Table 18 (combination with Full per data set) | `stack.tex` (and `harm.tex`, quoted in the text of Appendix B) | `sim_shared/p{m}_{model}.json` | `sim_shared/pool_sim.py` | `sim_shared/sum_pool.py`, `paper/mk_tables_extra.py` |
-| Table 19 (check of Theorem 1) | `bound.tex` | as Table 18 | | `theory/oracle_check.py`, `oracle_check2.py`, `tab_bound.py` |
+| Table 6 (models, Appendix B), Figure 2 (design) | `models.tex` | none | | `paper/gen.py` |
+| Table 7 (main, Appendix B), Figure 3 | `main.tex` | `sim_core/s2_A_m20_d{1,2,3}.json` | `sim_core/run_all.sh` | `paper/gen.py` |
+| Table 8 (number of calibration points, Common) | `mcal.tex` | `sim_core/s2_B_m{10,50}_d1.json`, `s2_A_m20_d1.json`, `audit/c_m*.json` | `sim_core/run_all.sh`, `audit/common_sim.py` | `audit/sum_common.py`, `audit/tab_mcal.py` |
+| Table 13 (violated assumptions, Appendix B) | `violate.tex` | `sim_core/s2_C_m20_d1.json` | `sim_core/run_all.sh` | `paper/gen.py` |
+| Figure 4 and Table 9 (without calibration data, T replicates) | `fig/nocal.pdf`, `nocalT.tex` | `stage42/nc_*.json` | `stage42/nocal_more.py` | `stage44/figs.py`, `stage42/tab42.py` |
+| Table 10 (without calibration data, single field) | `nocal.tex` | `sim_core/s1c_m20_d1.json`, `sim_checks/ms.json`, `nc.json` | `sim_core/stage1c.py`, `sim_checks/rank2ms.py`, `failfix.py` | `paper/gen.py` |
+| Table 2 (check of a candidate) | `caltest.tex` | `stage21/ts_*.json` | `stage21/joint_sim.py test` | `stage22/tab_new.py` |
+| Figure 5 and Table 11 (deviating data set) | `fig/miscal.pdf`, `miscal.tex` | `stage42/mc_*.json`, `mb_*.json` | `stage42/miscal_sim.py`, `readingb_sim.py` | `stage44/figs.py`, `stage42/tab42.py` |
+| Figure 6 (the two regions) | `fig/regions.pdf` | `app_alabama/data`, `app_colorado/data` | | `stage44/figs.py` |
+| Table 3 (shared structure and combination) | `simshared.tex` | `stage19/s{m}_{model}.json` | `stage19/shared_sim.py` | `stage22/tab_new.py` |
+| Tables 4, 17 (application, 73 days) | `new73.tex`, `new73d.tex` | `stage18/f73_*.json`, `audit/recs_*.pkl`, `app_*/rk_2022.json` | `stage18/full73.py` | `stage18/eval73.py`, `stage22/tab_new.py` |
+| Table 18 (coverage) | `coverage.tex` | `stage20/coverage_*.json`, `stage43/recal_*.json` | `stage20/coverage_new.py`, `stage43/recal.py` | `stage43/tab_cov.py` |
+| Table 5 (without stations) | `nostation.tex` | `stage13/` | `stage13/nocal_real.py` | `stage22/tab_new.py` (numbers from `stage13/eval_nocal.py`, `eval_sparse_centred.py`) |
+| Table 19 (days not used in developing the procedure) | `confirm.tex` | `stage26/` | `stage26/confirm.py` | `stage26/confirm_eval.py`, `stage22/tab_extra.py` |
+| Table 12 (layouts 2 and 3) | `layouts.tex` | `stage41/s{m}_{model}_d{2,3}.json` | `stage41/run_layout.py` | `stage41/sum_layout.py`, `tab_layouts.py` |
+| Table 14 (posterior mean) | `nuts.tex` | `sim_checks/nuts_all.json` | `sim_checks/nuts.py` | `paper/gen.py` |
+| Table 15 (combination with Full per data set) | `stack.tex` (and `harm.tex`, quoted in the text of Appendix B) | `sim_shared/p{m}_{model}.json` | `sim_shared/pool_sim.py` | `sim_shared/sum_pool.py`, `paper/mk_tables_extra.py` |
+| Table 16 (check of Theorem 1) | `bound.tex` | as Table 15 | | `theory/oracle_check.py`, `oracle_check2.py`, `tab_bound.py` |
 | Table 20 (application, Full per day) | `real.tex` (and `sparse.tex`, quoted in the text of Appendix C) | `app_*/cvday_2022.json`, `cvsub_2022.json`, `rk_2022.json` | `cvday.py`, `cvsub.py`, `rk.py` | `stack_variants.py`, `cmp_rk.py`, `paper/mk_tables_extra.py` |
 | Not in the draft: error moments of the two predictors | `moments.tex` | as Table 20 | | `theory/abc_real.py`, `tab_moments.py` |
 
