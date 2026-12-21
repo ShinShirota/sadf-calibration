@@ -44,7 +44,7 @@ The first group has descriptive names; the second group keeps the names of the w
 | `stage41` | Simulation of shared structure and combination on layouts 2 and 3 (`run_layout.py`, `sum_layout.py`, `tab_layouts.py`) |
 | `stage42` | Larger simulations without calibration data and with a deviating data set (`nocal_more.py`, `miscal_sim.py`, `readingb_sim.py`, `tab42.py`) |
 | `stage43` | Predictive intervals rescaled by leave-one-out residuals (`recal.py`, `tab_cov.py`) |
-| `stage44` | Figures 4-6 (`figs.py`) |
+| `stage44` | Figures 3 and 4 (`figs.py`) |
 
 The notes `SADF_*_note_*.md` in the stage folders record what was done and found at each step.
 
@@ -67,15 +67,15 @@ The result files in `app_colorado/` keep the file names of `app_alabama/` (`cvda
 | Item (draft of 21 December 2026) | File in `paper/tab/` | Stored results | Produced by | Written by |
 |---|---|---|---|---|
 | Table 1 (causes and protections), Figure 1 (workflow) | typed in the manuscript | | | |
-| Table 6 (models, Appendix B), Figure 2 (design) | `models.tex` | none | | `paper/gen.py` |
-| Table 7 (main, Appendix B), Figure 3 | `main.tex` | `sim_core/s2_A_m20_d{1,2,3}.json` | `sim_core/run_all.sh` | `paper/gen.py` |
+| Table 6 (models) and Figure 5 (design), Appendix B | `models.tex` | none | | `paper/gen.py` |
+| Table 7 (main, Appendix B), Figure 2 | `main.tex` | `sim_core/s2_A_m20_d{1,2,3}.json` | `sim_core/run_all.sh` | `paper/gen.py` |
 | Table 8 (number of calibration points, Common) | `mcal.tex` | `sim_core/s2_B_m{10,50}_d1.json`, `s2_A_m20_d1.json`, `audit/c_m*.json` | `sim_core/run_all.sh`, `audit/common_sim.py` | `audit/sum_common.py`, `audit/tab_mcal.py` |
 | Table 13 (violated assumptions, Appendix B) | `violate.tex` | `sim_core/s2_C_m20_d1.json` | `sim_core/run_all.sh` | `paper/gen.py` |
-| Figure 4 and Table 9 (without calibration data, T replicates) | `fig/nocal.pdf`, `nocalT.tex` | `stage42/nc_*.json` | `stage42/nocal_more.py` | `stage44/figs.py`, `stage42/tab42.py` |
+| Table 9 (without calibration data, T replicates) | `nocalT.tex` | `stage42/nc_*.json` | `stage42/nocal_more.py` | `stage42/tab42.py` |
 | Table 10 (without calibration data, single field) | `nocal.tex` | `sim_core/s1c_m20_d1.json`, `sim_checks/ms.json`, `nc.json` | `sim_core/stage1c.py`, `sim_checks/rank2ms.py`, `failfix.py` | `paper/gen.py` |
 | Table 2 (check of a candidate) | `caltest.tex` | `stage21/ts_*.json` | `stage21/joint_sim.py test` | `stage22/tab_new.py` |
-| Figure 5 and Table 11 (deviating data set) | `fig/miscal.pdf`, `miscal.tex` | `stage42/mc_*.json`, `mb_*.json` | `stage42/miscal_sim.py`, `readingb_sim.py` | `stage44/figs.py`, `stage42/tab42.py` |
-| Figure 6 (the two regions) | `fig/regions.pdf` | `app_alabama/data`, `app_colorado/data` | | `stage44/figs.py` |
+| Figure 3 and Table 11 (deviating data set) | `fig/miscal.pdf`, `miscal.tex` | `stage42/mc_*.json`, `mb_*.json` | `stage42/miscal_sim.py`, `readingb_sim.py` | `stage44/figs.py`, `stage42/tab42.py` |
+| Figure 4 (the two regions) | `fig/regions.pdf` | `app_alabama/data`, `app_colorado/data` | | `stage44/figs.py` |
 | Table 3 (shared structure and combination) | `simshared.tex` | `stage19/s{m}_{model}.json` | `stage19/shared_sim.py` | `stage22/tab_new.py` |
 | Tables 4, 17 (application, 73 days) | `new73.tex`, `new73d.tex` | `stage18/f73_*.json`, `audit/recs_*.pkl`, `app_*/rk_2022.json` | `stage18/full73.py` | `stage18/eval73.py`, `stage22/tab_new.py` |
 | Table 18 (coverage) | `coverage.tex` | `stage20/coverage_*.json`, `stage43/recal_*.json` | `stage20/coverage_new.py`, `stage43/recal.py` | `stage43/tab_cov.py` |
