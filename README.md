@@ -3,7 +3,7 @@
 Shinichiro Shirota (Graduate School of Social Data Science, Hitotsubashi University). Draft of 21 December 2026.
 
 This repository reproduces every table and figure of the paper. All results that the tables use are stored, so `./make_tables.sh` regenerates the 22 table files in `paper/tab/`
-in about two minutes without refitting any model. The commands that produced the stored results are listed below.
+in about two minutes without refitting any model (20 are tables of the draft; `harm.tex` and `sparse.tex` are quoted in the text of the appendices, and `moments.tex` is no longer used). The commands that produced the stored results are listed below.
 
 All paths are relative to the repository root, which every script finds from its own location. Scripts are run from the folder they are in. Scripts for the application take the
 folder of the region as their first argument (`../app_alabama` or `../app_colorado`).
@@ -54,7 +54,7 @@ The notes `SADF_*_note_*.md` in the stage folders record what was done and found
 | Data generation models G1, ..., G6 | `L1`, `L2b`, `L4`, `L5`, `L6`, `L3b` (`sim_core/stage2.py`) |
 | Violated assumptions (Table 5) | `L6J`, `L4J` (calibration bias), `L6rb.1`, `L6rb.6` (bias range) |
 | Models H1, ..., H5 without calibration data (Table 7) | `G1`, ..., `G5` in `sim_core/stage1c.py` |
-| Outside the model family (Tables 10, 16, 19): lambda = 0.3, lambda = 0.5, bias SD varies, step, bumps | `H5`, `H2`, `H3`, `H4`, `H6` (`sim_outside/harm.py`) |
+| Outside the model family (Tables 10, 16): lambda = 0.3, lambda = 0.5, bias SD varies, step, bumps | `H5`, `H2`, `H3`, `H4`, `H6` (`sim_outside/harm.py`) |
 | Diag, Common, Full, S1 + cal, Full without calibration data | `M1`, `M2`, `M4`, `1+J`, `M4nc` |
 | Calibration data alone | `J`, `Calibration only`, `cal` |
 | Combination per data set / per day; shared | `mean/1`, `mean/day`; `mean/20`, `mean/pooled` |
@@ -81,10 +81,10 @@ The result files in `app_colorado/` keep the file names of `app_alabama/` (`cvda
 | Table 15 (days not used in developing the procedure) | `confirm.tex` | `stage26/` | `stage26/confirm.py` | `stage26/confirm_eval.py`, `stage22/tab_extra.py` |
 | Table 16 (layouts 2 and 3) | `layouts.tex` | `stage41/s{m}_{model}_d{2,3}.json` | `stage41/run_layout.py` | `stage41/sum_layout.py`, `tab_layouts.py` |
 | Table 17 (posterior mean) | `nuts.tex` | `sim_checks/nuts_all.json` | `sim_checks/nuts.py` | `paper/gen.py` |
-| Tables 18, 19 (combination with Full per data set) | `stack.tex`, `harm.tex` | `sim_shared/p{m}_{model}.json` | `sim_shared/pool_sim.py` | `sim_shared/sum_pool.py`, `paper/mk_tables_extra.py` |
-| Table 20 (check of Theorem 1) | `bound.tex` | as Tables 18, 19 | | `theory/oracle_check.py`, `oracle_check2.py`, `tab_bound.py` |
-| Tables 21, 23 (application, Full per day) | `real.tex`, `sparse.tex` | `app_*/cvday_2022.json`, `cvsub_2022.json`, `rk_2022.json` | `cvday.py`, `cvsub.py`, `rk.py` | `stack_variants.py`, `cmp_rk.py`, `paper/mk_tables_extra.py` |
-| Table 22 (error moments) | `moments.tex` | as Table 21 | | `theory/abc_real.py`, `tab_moments.py` |
+| Table 18 (combination with Full per data set) | `stack.tex` (and `harm.tex`, quoted in the text of Appendix B) | `sim_shared/p{m}_{model}.json` | `sim_shared/pool_sim.py` | `sim_shared/sum_pool.py`, `paper/mk_tables_extra.py` |
+| Table 19 (check of Theorem 1) | `bound.tex` | as Table 18 | | `theory/oracle_check.py`, `oracle_check2.py`, `tab_bound.py` |
+| Table 20 (application, Full per day) | `real.tex` (and `sparse.tex`, quoted in the text of Appendix C) | `app_*/cvday_2022.json`, `cvsub_2022.json`, `rk_2022.json` | `cvday.py`, `cvsub.py`, `rk.py` | `stack_variants.py`, `cmp_rk.py`, `paper/mk_tables_extra.py` |
+| Not in the draft: error moments of the two predictors | `moments.tex` | as Table 20 | | `theory/abc_real.py`, `tab_moments.py` |
 
 Numbers quoted in the text only:
 
