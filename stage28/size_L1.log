@@ -1,0 +1,1 @@
+L1 200 groups 570s true d_J 0.000 T=5: reject 0.04, median d_J 0.082, alpha(H0) 1.00, tau_J H0 0.30 H1 0.30 | T=20: reject 0.04, median d_J 0.015, alpha(H0) 1.01, tau_J H0 0.30 H1 0.30

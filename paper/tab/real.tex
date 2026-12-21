@@ -1,0 +1,20 @@
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Alabama, 2022} & \multicolumn{2}{c}{Colorado Plateau, 2013} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & RMSE ($^\circ$C) & $\Delta$MSE & RMSE ($^\circ$C) & $\Delta$MSE \\
+\midrule
+Calibration data only & 0.820 & --- & 1.743 & --- \\
+ERA5 + cal. & 0.839 & $+0.032$ ($0.039$) & 1.866 & $+0.447$ ($0.570$) \\
+ERA5-Land + cal. & 0.854 & $+0.057$ ($0.029$) & 1.854 & $+0.402$ ($0.555$) \\
+MERRA-2 + cal. & 0.854 & $+0.057$ ($0.029$) & 1.917 & $+0.639$ ($0.552$) \\
+Regression kriging, ERA5-Land & 0.810 & $-0.017$ ($0.032$) & 1.819 & $+0.272$ ($0.188$) \\
+Regression kriging, all three & 0.915 & $+0.165$ ($0.049$) & 2.058 & $+1.200$ ($0.327$) \\
+Diag & 0.927 & $+0.187$ ($0.033$) & 1.818 & $+0.267$ ($0.651$) \\
+Full & 0.866 & $+0.078$ ($0.032$) & 1.782 & $+0.138$ ($0.599$) \\
+\midrule
+Combination, per day, densities & 0.811 & $-0.015$ ($0.024$) & 1.639 & $-0.349$ ($0.228$) \\
+Combination, per day & 0.799 & $-0.034$ ($0.030$) & 1.631 & $-0.378$ ($0.287$) \\
+Combination, shared over days & 0.769 & $-0.081$ ($0.032$) & 1.673 & $-0.239$ ($0.355$) \\
+\bottomrule
+\end{tabular}

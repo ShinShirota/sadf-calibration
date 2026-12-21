@@ -1,0 +1,3 @@
+# SADF stage 28 (19 December 2026)
+1. Scoring of Full-S (fs_exact.py, fsx_eval.py): residuals with (alpha_t, r_X,t) re-estimated without the station are 1.5-2.4% larger than plug-in residuals; weights on Full-S fall by 0.01-0.03; RMSE of the combination changes by at most 0.004 C (six cases). Shared structure not re-estimated.
+2. Size of the LR test (stage21/joint_sim.py test, 200 groups; ts200_*.json; earlier 50-group results in ts50/): G1 0.04 (T=5), 0.04 (T=20); G3 0.05, 0.06; G5 0.07, 0.02. SE about 0.015. Consistent with the nominal 5%; the earlier 6-14% (50 groups) was sampling noise. Parametric bootstrap not needed and not done.

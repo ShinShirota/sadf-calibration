@@ -1,0 +1,5 @@
+R2 100 60s true alpha_max 1.000 v* [1. 0. 0.] d [0. 1. 1.]
+  T= 1: alpha_max median 0.73 IQR [0.52, 1.00] | MSE/oracle with alpha_max 3.96, after rescaling 3.397 | corr 0.836 (oracle 0.936) | v* median [ 1.07 -0.02 -0.02] | d median [0.154 1.122 1.017]
+  T= 5: alpha_max median 0.95 IQR [0.82, 1.09] | MSE/oracle with alpha_max 1.35, after rescaling 1.334 | corr 0.923 (oracle 0.936) | v* median [ 0.99 -0.03  0.05] | d median [0.022 1.034 0.947]
+  T=20: alpha_max median 0.99 IQR [0.95, 1.06] | MSE/oracle with alpha_max 1.08, after rescaling 1.080 | corr 0.933 (oracle 0.936) | v* median [1.01 0.   0.  ] | d median [0.006 1.023 1.006]
+  T=73: alpha_max median 1.01 IQR [0.97, 1.03] | MSE/oracle with alpha_max 1.02, after rescaling 1.019 | corr 0.935 (oracle 0.936) | v* median [ 1.01 -0.01 -0.  ] | d median [1.000e-03 1.022e+00 1.007e+00]

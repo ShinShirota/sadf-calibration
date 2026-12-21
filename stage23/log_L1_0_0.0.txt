@@ -1,0 +1,1 @@
+L1 v=0.0 rho=0.0 (15 groups, 76s): oracle 0.076 | cal 0.284 full 0.077 comb 0.078 (w 0.97; best fixed 0.077, w 0.98) nocal 0.084 | alpha0 0.98 amax 0.96 dJ 0.023 reject 0.07

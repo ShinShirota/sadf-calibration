@@ -1,0 +1,12 @@
+G5 rho=0.0 v=0.0: share dJ/(1+v)=0.00 | /oracle: cal 2.34 full 1.01 comb 1.03 nocal 1.06 | w 0.95 | comb-full +0.002 (0.001) nocal-full +0.005 (0.001) | alpha0 0.98 reject 0.00
+G5 rho=0.0 v=0.1: share dJ/(1+v)=0.02 | /oracle: cal 2.25 full 1.05 comb 1.05 nocal 1.05 | w 0.97 | comb-full +0.001 (0.000) nocal-full +0.000 (0.002) | alpha0 1.06 reject 0.07
+G5 rho=0.0 v=0.25: share dJ/(1+v)=0.07 | /oracle: cal 2.18 full 1.15 comb 1.16 nocal 1.11 | w 0.96 | comb-full +0.002 (0.001) nocal-full -0.007 (0.003) | alpha0 1.08 reject 0.80
+G5 rho=0.0 v=0.5: share dJ/(1+v)=0.17 | /oracle: cal 2.74 full 1.48 comb 1.52 nocal 1.17 | w 0.93 | comb-full +0.007 (0.002) nocal-full -0.060 (0.005) | alpha0 1.26 reject 1.00
+G5 rho=0.0 v=1.0: share dJ/(1+v)=0.34 | /oracle: cal 3.49 full 1.93 comb 2.12 nocal 1.25 | w 0.79 | comb-full +0.042 (0.008) nocal-full -0.142 (0.015) | alpha0 1.34 reject 1.00
+G5 rho=0.6 v=0.25: share dJ/(1+v)=0.03 | /oracle: cal 1.99 full 1.21 comb 1.21 nocal 1.16 | w 0.99 | comb-full -0.000 (0.000) nocal-full -0.010 (0.004) | alpha0 1.21 reject 0.60
+G5 rho=0.6 v=1.0: share dJ/(1+v)=0.27 | /oracle: cal 2.89 full 1.87 comb 1.88 nocal 1.39 | w 1.00 | comb-full +0.000 (0.000) nocal-full -0.127 (0.007) | alpha0 1.62 reject 1.00
+G1 rho=0.0 v=0.0: share dJ/(1+v)=0.00 | /oracle: cal 3.75 full 1.02 comb 1.02 nocal 1.11 | w 0.97 | comb-full +0.001 (0.001) nocal-full +0.007 (0.002) | alpha0 0.98 reject 0.07
+G1 rho=0.0 v=0.1: share dJ/(1+v)=0.04 | /oracle: cal 3.51 full 1.13 comb 1.13 nocal 1.10 | w 0.99 | comb-full +0.000 (0.000) nocal-full -0.003 (0.002) | alpha0 0.98 reject 0.40
+G1 rho=0.0 v=0.25: share dJ/(1+v)=0.13 | /oracle: cal 4.04 full 1.51 comb 1.52 nocal 1.10 | w 0.99 | comb-full +0.001 (0.001) nocal-full -0.039 (0.004) | alpha0 1.08 reject 0.93
+G1 rho=0.0 v=0.5: share dJ/(1+v)=0.27 | /oracle: cal 4.54 full 1.84 comb 1.92 nocal 1.09 | w 0.94 | comb-full +0.008 (0.003) nocal-full -0.078 (0.005) | alpha0 1.15 reject 1.00
+G1 rho=0.0 v=1.0: share dJ/(1+v)=0.44 | /oracle: cal 7.16 full 2.94 comb 3.82 nocal 1.12 | w 0.70 | comb-full +0.095 (0.016) nocal-full -0.197 (0.015) | alpha0 1.22 reject 1.00

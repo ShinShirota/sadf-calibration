@@ -1,0 +1,1 @@
+H1a 20 120 159s T=1: reject(chi2_3) 0.15, median dJ 0.334, alpha(H0) 1.15 | T=5: reject(chi2_3) 0.46, median dJ 0.131, alpha(H0) 1.16 | T=20: reject(chi2_3) 0.94, median dJ 0.096, alpha(H0) 1.15 | T=73: reject(chi2_3) 1.00, median dJ 0.088, alpha(H0) 1.15

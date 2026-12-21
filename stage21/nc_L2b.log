@@ -1,0 +1,4 @@
+L2b T=  1 (30 groups): alpha_max median 0.84 [0.00, 2.47] (true 1.22) | MSE/oracle 1.84, after rescaling 1.38
+L2b T=  5 (20 groups): alpha_max median 1.13 [0.91, 1.67] (true 1.22) | MSE/oracle 1.19, after rescaling 1.05
+L2b T= 20 (5 groups): alpha_max median 1.22 [1.07, 1.33] (true 1.22) | MSE/oracle 1.16, after rescaling 1.02
+L2b T=100 (1 groups): alpha_max median 1.22 [1.22, 1.22] (true 1.22) | MSE/oracle 1.14, after rescaling 1.00

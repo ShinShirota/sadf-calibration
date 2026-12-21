@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/claude/stage29/hedge_sim.py", line 30, in <module>
+    M = lambda k: np.mean([r[k] for r in rows]); r_ = lambda k: M(k + '1') / M('o1'), M(k + '2') / M('o2')
+                                                                                        ^
+NameError: name 'k' is not defined. Did you mean: 'K'?
