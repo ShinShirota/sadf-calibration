@@ -90,8 +90,8 @@ Numbers quoted in the text only:
 
 | Text | Scripts and results |
 |---|---|
-| Section 7.5, check of the stations | `stage14/caltest_real.py` (separate ranges), `stage25/unres_real.py`, `stage25/analyse.py` (common kernel); `stage29/hedge_real.py` (difference between the two predictors) |
-| Section 7.5, model with a field specific to the stations, more candidates | `stage14/cv_stationfield.py`, `stage15`, `stage16`, `stage17` |
+| Section 7.2, check of the stations | `stage14/caltest_real.py` (separate ranges), `stage25/unres_real.py`, `stage25/analyse.py` (common kernel); `stage29/hedge_real.py` (difference between the two predictors) |
+| Section 7.6, model with a field specific to the stations, more candidates | `stage14/cv_stationfield.py`, `stage15`, `stage16`, `stage17` |
 | Section 7.6, weights from other days; scoring of Full-S | `stage19/time_split_new.py`; `stage28/fs_exact.py`, `fsx_eval.py` |
 | Section 7.6, persistent differences and the mean-plus-deviation decomposition | `stage40/share.py`, `missing.py`, `persist2.py`, `paired.py`, `where.py`, `daypart.py`, `daypart2.py` |
 | Section 6.4, persistent bias and the check | `stage28/` |
