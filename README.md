@@ -45,6 +45,7 @@ The first group has descriptive names; the second group keeps the names of the w
 | `stage42` | Larger simulations without calibration data and with a deviating data set (`nocal_more.py`, `miscal_sim.py`, `readingb_sim.py`, `tab42.py`) |
 | `stage43` | Predictive intervals rescaled by leave-one-out residuals (`recal.py`, `tab_cov.py`) |
 | `stage44` | Figures 3 and 4 (`figs.py`) |
+| `stage45` | Common-kernel model fitted to biases with other ranges (`robust_ranges.py`, `tab_ranges.py`) |
 
 The notes `SADF_*_note_*.md` in the stage folders record what was done and found at each step.
 
@@ -77,16 +78,17 @@ The result files in `app_colorado/` keep the file names of `app_alabama/` (`cvda
 | Figure 3 and Table 11 (deviating data set) | `fig/miscal.pdf`, `miscal.tex` | `stage42/mc_*.json`, `mb_*.json` | `stage42/miscal_sim.py`, `readingb_sim.py` | `stage44/figs.py`, `stage42/tab42.py` |
 | Figure 4 (the two regions) | `fig/regions.pdf` | `app_alabama/data`, `app_colorado/data` | | `stage44/figs.py` |
 | Table 3 (shared structure and combination) | `simshared.tex` | `stage19/s{m}_{model}.json` | `stage19/shared_sim.py` | `stage22/tab_new.py` |
-| Tables 4, 17 (application, 73 days) | `new73.tex`, `new73d.tex` | `stage18/f73_*.json`, `audit/recs_*.pkl`, `app_*/rk_2022.json` | `stage18/full73.py` | `stage18/eval73.py`, `stage22/tab_new.py` |
-| Table 18 (coverage) | `coverage.tex` | `stage20/coverage_*.json`, `stage43/recal_*.json` | `stage20/coverage_new.py`, `stage43/recal.py` | `stage43/tab_cov.py` |
+| Tables 4, 18 (application, 73 days) | `new73.tex`, `new73d.tex` | `stage18/f73_*.json`, `audit/recs_*.pkl`, `app_*/rk_2022.json` | `stage18/full73.py` | `stage18/eval73.py`, `stage22/tab_new.py` |
+| Table 19 (coverage) | `coverage.tex` | `stage20/coverage_*.json`, `stage43/recal_*.json` | `stage20/coverage_new.py`, `stage43/recal.py` | `stage43/tab_cov.py` |
 | Table 5 (without stations) | `nostation.tex` | `stage13/` | `stage13/nocal_real.py` | `stage22/tab_new.py` (numbers from `stage13/eval_nocal.py`, `eval_sparse_centred.py`) |
-| Table 19 (days not used in developing the procedure) | `confirm.tex` | `stage26/` | `stage26/confirm.py` | `stage26/confirm_eval.py`, `stage22/tab_extra.py` |
+| Table 20 (days not used in developing the procedure) | `confirm.tex` | `stage26/` | `stage26/confirm.py` | `stage26/confirm_eval.py`, `stage22/tab_extra.py` |
 | Table 12 (layouts 2 and 3) | `layouts.tex` | `stage41/s{m}_{model}_d{2,3}.json` | `stage41/run_layout.py` | `stage41/sum_layout.py`, `tab_layouts.py` |
-| Table 14 (posterior mean) | `nuts.tex` | `sim_checks/nuts_all.json` | `sim_checks/nuts.py` | `paper/gen.py` |
-| Table 15 (combination with Full per data set) | `stack.tex` (and `harm.tex`, quoted in the text of Appendix B) | `sim_shared/p{m}_{model}.json` | `sim_shared/pool_sim.py` | `sim_shared/sum_pool.py`, `paper/mk_tables_extra.py` |
-| Table 16 (check of Theorem 1) | `bound.tex` | as Table 15 | | `theory/oracle_check.py`, `oracle_check2.py`, `tab_bound.py` |
-| Table 20 (application, Full per day) | `real.tex` (and `sparse.tex`, quoted in the text of Appendix C) | `app_*/cvday_2022.json`, `cvsub_2022.json`, `rk_2022.json` | `cvday.py`, `cvsub.py`, `rk.py` | `stack_variants.py`, `cmp_rk.py`, `paper/mk_tables_extra.py` |
-| Not in the draft: error moments of the two predictors | `moments.tex` | as Table 20 | | `theory/abc_real.py`, `tab_moments.py` |
+| Table 14 (bias ranges other than that of the latent field) | `ranges.tex` | `stage45/rb_*.json` | `stage45/robust_ranges.py B 50 {0,1,2}` | `stage45/tab_ranges.py` |
+| Table 15 (posterior mean) | `nuts.tex` | `sim_checks/nuts_all.json` | `sim_checks/nuts.py` | `paper/gen.py` |
+| Table 16 (combination with Full per data set) | `stack.tex` (and `harm.tex`, quoted in the text of Appendix B) | `sim_shared/p{m}_{model}.json` | `sim_shared/pool_sim.py` | `sim_shared/sum_pool.py`, `paper/mk_tables_extra.py` |
+| Table 17 (check of Theorem 1) | `bound.tex` | as Table 16 | | `theory/oracle_check.py`, `oracle_check2.py`, `tab_bound.py` |
+| Table 21 (application, Full per day) | `real.tex` (and `sparse.tex`, quoted in the text of Appendix C) | `app_*/cvday_2022.json`, `cvsub_2022.json`, `rk_2022.json` | `cvday.py`, `cvsub.py`, `rk.py` | `stack_variants.py`, `cmp_rk.py`, `paper/mk_tables_extra.py` |
+| Not in the draft: error moments of the two predictors | `moments.tex` | as Table 21 | | `theory/abc_real.py`, `tab_moments.py` |
 
 Numbers quoted in the text only:
 

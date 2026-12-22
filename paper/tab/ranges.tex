@@ -1,0 +1,11 @@
+\begin{tabular}{cccccccc}
+\toprule
+\multicolumn{2}{c}{own bias} & \multicolumn{2}{c}{shared bias} & \multicolumn{2}{c}{$\hat\alpha_{\max}$} & \multicolumn{2}{c}{MSE / oracle} \\
+\cmidrule(lr){1-2}\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+variances & range & variance & range & median [min, max] & $<\alpha$ (\%) & as predicted & rescaled \\
+\midrule
+0.3, 0.5, 0.8 & 0.1 & 0.5 & 0.6 & 0.83 [0.66, 1.05] & 96 & 1.31 & 1.04 \\
+0.5, 1.0, 2.0 & 0.15 & 0.15 & 0.8 & 0.92 [0.73, 1.16] & 88 & 1.28 & 1.07 \\
+0.3, 0.5, 0.8 & 0.6 & 0.4 & 0.1 & 1.64 [1.44, 1.99] & 0 & 1.75 & 1.19 \\
+\bottomrule
+\end{tabular}

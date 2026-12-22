@@ -12,6 +12,7 @@ set -e; cd "$(dirname "$0")"
 (cd stage41 && python3 sum_layout.py > /dev/null && python3 tab_layouts.py)          # tab/layouts
 (cd stage42 && python3 tab42.py > /dev/null)                                         # tab/nocalT, miscal
 (cd stage43 && python3 tab_cov.py)                                                   # tab/coverage
+(cd stage45 && python3 tab_ranges.py > /dev/null)                                     # tab/ranges
 (cd stage44 && python3 figs.py > /dev/null 2>&1)                                      # fig/miscal, regions
 (cd paper && python3 rename_models.py)                                             # model names G1-G6 of the scripts -> BC1-BC6 of the paper
 echo "tables written to paper/tab"
