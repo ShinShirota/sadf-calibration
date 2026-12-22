@@ -46,6 +46,7 @@ The first group has descriptive names; the second group keeps the names of the w
 | `stage43` | Predictive intervals rescaled by leave-one-out residuals (`recal.py`, `tab_cov.py`) |
 | `stage44` | Figures 3 and 4 (`figs.py`) |
 | `stage45` | Common-kernel model fitted to biases with other ranges (`robust_ranges.py`, `tab_ranges.py`) |
+| `stage46` | Joint estimate of the shared bias structure against the two-step approximation, quoted in Appendix B (`joint_vs_two.py`, `sum_joint.py`) |
 
 The notes `SADF_*_note_*.md` in the stage folders record what was done and found at each step.
 
