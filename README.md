@@ -22,7 +22,7 @@ The first group has descriptive names; the second group keeps the names of the w
 | `sim_core/` | Simulation model and estimation (`sadf.py`, `sadf_free.py`, `sadf_lmc.py`), main simulations (`stage2.py`), rank-2 comparison (`stage1c.py`) |
 | `sim_checks/` | Multiple starts (`failfix.py`, `rank2ms.py`), full posterior by NUTS (`nuts.py`) |
 | `sim_stacking/`, `sim_outside/`, `sim_shared/` | Combination with the calibration data alone, Full fitted per data set: candidates and leave-one-out terms (`stack_sim.py`), data generation models outside the model family (`harm.py`), weights shared over replicates (`pool_sim.py`, `sum_pool.py`) |
-| `theory/` | Numerical check of Theorem 1 (`oracle_check*.py`) and the error moments of Proposition 7 in the application (`abc_real.py`) |
+| `theory/` | Numerical check of Theorem 1 (`oracle_check*.py`) and the error moments of Proposition 6 in the application (`abc_real.py`) |
 | `audit/` | Intermediate model Common (`common_sim.py`), weights chosen from other days (`time_split.py`), exact leave-one-out (`exact_loo.py`), MERRA-2 only (`merra_only.py`), local errors (`local_sim.py`); `recs_{AL,CO}.pkl` hold the held-out predictions of the per-day fits |
 | `app_alabama/`, `app_colorado/` | Application: data, model (`realfit.py`), cross-validation (`cvday.py`, `cvsub.py`, `cvsub2.py`), combination (`stack.py`, `stack_variants.py`), regression kriging (`rk.py`, `cmp_rk.py`), intervals (`coverage.py`, `laplace_pi.py`, `cov_laplace.py`) |
 | `paper/` | Table and figure generators (`gen.py`, `mk_tables_extra.py`) and their output, `tab/` and `fig/`. The manuscript itself is not in this repository. |
@@ -39,7 +39,7 @@ The first group has descriptive names; the second group keeps the names of the w
 | `stage26` | The procedure applied to 73 days not used in developing it (`confirm.py`, `confirm_eval.py`) |
 | `stage27` | Mean-plus-deviation decomposition, first version (superseded by `stage40`) |
 | `stage28` | Scoring of Full-S with re-estimated parameters; size of the check with 200 groups |
-| `stage29` | The two predictors of Proposition 5 and their difference, simulation and application (`hedge_sim.py`, `hedge_real.py`) |
+| `stage29` | The two predictors of Proposition 4 and their difference, simulation and application (`hedge_sim.py`, `hedge_real.py`) |
 | `stage40` | Mean-plus-deviation decomposition with station means adjusted for missing days, and the analysis of why it helps in one region only |
 | `stage41` | Simulation of shared structure and combination on layouts 2 and 3 (`run_layout.py`, `sum_layout.py`, `tab_layouts.py`) |
 | `stage42` | Larger simulations without calibration data and with a deviating data set (`nocal_more.py`, `miscal_sim.py`, `readingb_sim.py`, `tab42.py`) |
