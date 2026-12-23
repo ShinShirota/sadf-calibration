@@ -1,9 +1,9 @@
-# Code and data for "Bayesian spatial data fusion with correlated source biases: the role of calibration data"
+# Code and data for "Calibration data in spatial data fusion with correlated source biases: checking, choosing the target, and combining"
 
 Shinichiro Shirota (Graduate School of Social Data Science, Hitotsubashi University). Draft of 23 December 2026.
 
-This repository reproduces every table and figure of the paper. All results that the tables use are stored, so `./make_tables.sh` regenerates the 23 table files in `paper/tab/`
-in about two minutes without refitting any model (21 are tables of the draft; `harm.tex` and `sparse.tex` are quoted in the text of the appendices, and `moments.tex` is no longer used). The commands that produced the stored results are listed below.
+This repository reproduces every table and figure of the paper. All results that the tables use are stored, so `./make_tables.sh` regenerates the 26 table files in `paper/tab/`
+in about two minutes without refitting any model (23 are tables of the draft; `harm.tex` and `sparse.tex` are quoted in the text of the appendices, and `moments.tex` is no longer used). The commands that produced the stored results are listed below.
 
 All paths are relative to the repository root, which every script finds from its own location. Scripts are run from the folder they are in. Scripts for the application take the
 folder of the region as their first argument (`../app_alabama` or `../app_colorado`).
@@ -48,9 +48,12 @@ The first group has descriptive names; the second group keeps the names of the w
 | `stage44` | Figures 3 and 4 (`figs.py`) |
 | `stage45` | Common-kernel model fitted to biases with other ranges (`robust_ranges.py`, `tab_ranges.py`) |
 | `stage46` | Joint estimate with a constant bias covariance (c_t = 1) against the two-step approximation in simulations, quoted in Appendix B (`joint_vs_two.py`, `sum_joint.py`) |
-| `stage47` | **Full-S of the paper**: joint estimate with bias covariance c_t B, equation (4) (`joint.py`, `fit_scaled`). `main73.py` fits the application (`MODEL=scaled`; without it, c_t = 1); final results in `sc/`, those with c_t = 1 in the folder itself. `nosta_check.py`, `eval_nocal.py`, `check_eval.py`: application without stations and check of the stations. `DECISION.md`: record of the choice of the method |
+| `stage47` | **Full-S of the paper**: joint estimate with bias covariance c_t B, equation (6) (`joint.py`, `fit_scaled`). `main73.py` fits the application (`MODEL=scaled`; without it, c_t = 1); final results in `sc/`, those with c_t = 1 in the folder itself. `nosta_check.py`, `eval_nocal.py`, `check_eval.py`: application without stations and check of the stations. `DECISION.md`: record of the choice of the method |
 | `stage48` | Simulations of Section 6.6 with Full-S, three layouts (`sim_joint.py`, `sum_shared.py`, `sum_layout.py`) |
 | `stage49` | Application with Full-S: intervals (`coverage_new.py`, `recal.py`, `tab_cov.py`), scoring (`fs_exact.py`, `fsx_eval.py`), weights from other days (`time_split_new.py`), station field and mean-plus-deviation decomposition (`var73.py`, `alt_eval.py`, `mean_part.py`), versions of the shared structure (`constB_confirm.py`, `tab_versions.py`), other numbers in the text (`misc_eval.py`, `sim_text.py`) |
+| `stage50` | Section 6.6 with calibration points confined to a part of the region (`clust_sim.py {half,quarter} {L} 20`, `sum_clust.py`, `tab_clust.py`) |
+| `stage51` | Section 6.6 with the positions of the application in Alabama (`layout_sim.py AL {L}`, `sum_layout_al.py`) |
+| `stage52` | Final additions: predictor with a field for J in the simulation of Section 6.5 (`jfield_sim.py`, `oracle_x.py`); simulated reference values for the comparison of Section 7.2 (`null_lr.py`, results in `null.jsonl`; RHO is the lag-one correlation of the random numbers that drive the fields); predictor with a field for J on the days not used in developing the procedure and Diag-S (`extra.py`); wider limits of the optimiser (`bounds.py`); evaluation (`eval.py`) and tables (`tables.py`) |
 
 The notes `SADF_*_note_*.md` in the stage folders record what was done and found at each step.
 
@@ -59,9 +62,9 @@ The notes `SADF_*_note_*.md` in the stage folders record what was done and found
 | Paper | Code |
 |---|---|
 | Bias covariances BC1, ..., BC6 of the simulations (G1, ..., G6 in the scripts and stored results; renamed in the tables by `paper/rename_models.py`) | `L1`, `L2b`, `L4`, `L5`, `L6`, `L3b` (`sim_core/stage2.py`) |
-| Violated assumptions (Table 13) | `L6J`, `L4J` (calibration bias), `L6rb.1`, `L6rb.6` (bias range) |
-| Models NC1, ..., NC5 without calibration data (Table 10) | `G1`, ..., `G5` in `sim_core/stage1c.py` |
-| Outside the model family (Tables 3, 12): lambda = 0.3, lambda = 0.5, bias SD varies, step, bumps | `H5`, `H2`, `H3`, `H4`, `H6` (`sim_outside/harm.py`) |
+| Violated assumptions (Table 10) | `L6J`, `L4J` (calibration bias), `L6rb.1`, `L6rb.6` (bias range) |
+| Models NC1, ..., NC5 without calibration data (Table 12) | `G1`, ..., `G5` in `sim_core/stage1c.py` |
+| Outside the model family (Tables 4, 15): lambda = 0.3, lambda = 0.5, bias SD varies, step, bumps | `H5`, `H2`, `H3`, `H4`, `H6` (`sim_outside/harm.py`) |
 | Diag, Common, Full, S1 + cal, Full without calibration data | `M1`, `M2`, `M4`, `1+J`, `M4nc` |
 | Calibration data alone | `J`, `Calibration only`, `cal` |
 | Combination per data set / per day; shared | `mean/1`, `mean/day`; `mean/20`, `mean/pooled` |
@@ -72,29 +75,31 @@ The result files in `app_colorado/` keep the file names of `app_alabama/` (`cvda
 
 | Item (draft of 23 December 2026) | File in `paper/tab/` | Stored results | Produced by | Written by |
 |---|---|---|---|---|
-| Table 1 (causes and protections), Figure 1 (workflow) | typed in the manuscript | | | |
-| Table 6 (models) and Figure 5 (design), Appendix B | `models.tex` | none | | `paper/gen.py` |
-| Table 7 (main, Appendix B), Figure 2 | `main.tex` | `sim_core/s2_A_m20_d{1,2,3}.json` | `sim_core/run_all.sh` | `paper/gen.py` |
+| Table 1 (what the sources determine), Figure 1 (workflow) | typed in the manuscript | | | |
+| Table 7 (models) and Figure 5 (design), Appendix B | `models.tex` | none | | `paper/gen.py` |
+| Table 2 (independent against unrestricted), Figure 2 | `main.tex` | `sim_core/s2_A_m20_d{1,2,3}.json` | `sim_core/run_all.sh` | `paper/gen.py` |
 | Table 8 (number of calibration points, Common) | `mcal.tex` | `sim_core/s2_B_m{10,50}_d1.json`, `s2_A_m20_d1.json`, `audit/c_m*.json` | `sim_core/run_all.sh`, `audit/common_sim.py` | `audit/sum_common.py`, `audit/tab_mcal.py` |
-| Table 13 (violated assumptions, Appendix B) | `violate.tex` | `sim_core/s2_C_m20_d1.json` | `sim_core/run_all.sh` | `paper/gen.py` |
-| Table 9 (without calibration data, T replicates) | `nocalT.tex` | `stage42/nc_*.json` | `stage42/nocal_more.py` | `stage42/tab42.py` |
-| Table 10 (without calibration data, single field) | `nocal.tex` | `sim_core/s1c_m20_d1.json`, `sim_checks/ms.json`, `nc.json` | `sim_core/stage1c.py`, `sim_checks/rank2ms.py`, `failfix.py` | `paper/gen.py` |
-| Table 2 (check of a candidate) | `caltest.tex` | `stage21/ts_*.json` | `stage21/joint_sim.py test` | `stage22/tab_new.py` |
-| Figure 3 and Table 11 (deviating data set) | `fig/miscal.pdf`, `miscal.tex` | `stage42/mc_*.json`, `mb_*.json` | `stage42/miscal_sim.py`, `readingb_sim.py` | `stage44/figs.py`, `stage42/tab42.py` |
+| Table 16 (positions of the application) | `actual.tex` | `stage51/l_AL_*.json` | `stage51/layout_sim.py` | `stage51/sum_layout_al.py` |
+| Table 17 (calibration points in a part of the region) | `clust.tex` | `stage50/c_*.json` | `stage50/clust_sim.py` | `stage50/sum_clust.py`, `tab_clust.py` |
+| Table 10 (violated assumptions, Appendix B) | `violate.tex` | `sim_core/s2_C_m20_d1.json` | `sim_core/run_all.sh` | `paper/gen.py` |
+| Table 11 (without calibration data, T replicates) | `nocalT.tex` | `stage42/nc_*.json` | `stage42/nocal_more.py` | `stage42/tab42.py` |
+| Table 12 (without calibration data, single field) | `nocal.tex` | `sim_core/s1c_m20_d1.json`, `sim_checks/ms.json`, `nc.json` | `sim_core/stage1c.py`, `sim_checks/rank2ms.py`, `failfix.py` | `paper/gen.py` |
+| Table 3 (check of a candidate) | `caltest.tex` | `stage21/ts_*.json` | `stage21/joint_sim.py test` | `stage22/tab_new.py` |
+| Figure 3 and Table 14 (deviating data set); the correlated bias quoted in Section 6.5 is in `mc_{L4,L6}_v0.25_r0.6.json` | `fig/miscal.pdf`, `miscal.tex` | `stage42/mc_*.json`, `stage52/jf_*.json`, `oracle_x.json` | `stage42/miscal_sim.py`, `stage52/jfield_sim.py` | `stage52/tables.py`, `stage44/figs.py`, `stage42/tab42.py` |
 | Figure 4 (the two regions) | `fig/regions.pdf` | `app_alabama/data`, `app_colorado/data` | | `stage44/figs.py` |
-| Table 3 (shared structure and combination) | `simshared.tex` | `stage48/s{m}_{model}_d1.json` | `stage48/sim_joint.py` | `stage22/tab_new.py` |
-| Tables 4, 18 (application, 73 days) | `new73.tex`, `new73d.tex` | `stage47/sc/f73_*.json`, `audit/recs_*.pkl`, `app_*/rk_2022.json` | `stage47/main73.py` | `stage47/sc/eval73.py`, `stage22/tab_new.py` |
-| Table 19 (coverage) | `coverage.tex` | `stage49/coverage_*.json`, `stage49/recal_*.json` | `stage49/coverage_new.py`, `stage49/recal.py` | `stage49/tab_cov.py` |
-| Table 5 (without stations) | `nostation.tex` | `stage13/`, `stage47/pred_*.csv` | `stage13/nocal_real.py`, `stage47/nosta_check.py` | `stage22/tab_new.py` (numbers from `stage47/eval_nocal.py`, `stage13/eval_sparse_centred.py`) |
-| Table 20 (days not used in developing the procedure) | `confirm.tex` | `stage47/sc/c2_*.json`, `stage26/c1_*.json` | `stage47/main73.py` | `stage47/sc/confirm_eval.py`, `stage22/tab_extra.py` |
-| Table 21 (versions of the shared structure) | `versions.tex` | `stage18`, `stage26`, `stage47` | `stage49/constB_confirm.py` | `stage49/tab_versions.py` |
-| Table 12 (layouts 2 and 3) | `layouts.tex` | `stage48/s{m}_{model}_d{2,3}.json` | `stage48/sim_joint.py` | `stage48/sum_layout.py`, `stage41/tab_layouts.py` |
-| Table 14 (bias ranges other than that of the latent field) | `ranges.tex` | `stage45/rb_*.json` | `stage45/robust_ranges.py B 50 {0,1,2}` | `stage45/tab_ranges.py` |
-| Table 15 (posterior mean) | `nuts.tex` | `sim_checks/nuts_all.json` | `sim_checks/nuts.py` | `paper/gen.py` |
-| Table 16 (combination with Full per data set) | `stack.tex` (and `harm.tex`, quoted in the text of Appendix B) | `sim_shared/p{m}_{model}.json` | `sim_shared/pool_sim.py` | `sim_shared/sum_pool.py`, `paper/mk_tables_extra.py` |
-| Table 17 (check of Theorem 1) | `bound.tex` | as Table 16 | | `theory/oracle_check.py`, `oracle_check2.py`, `tab_bound.py` |
-| Table 22 (application, Full per day) | `real.tex` (and `sparse.tex`, quoted in the text of Appendix C) | `app_*/cvday_2022.json`, `cvsub_2022.json`, `rk_2022.json` | `cvday.py`, `cvsub.py`, `rk.py` | `stack_variants.py`, `cmp_rk.py`, `paper/mk_tables_extra.py` |
-| Not in the draft: error moments of the two predictors | `moments.tex` | as Table 22 | | `theory/abc_real.py`, `tab_moments.py` |
+| Table 4 (shared structure and combination) | `simshared.tex` | `stage48/s{m}_{model}_d1.json` | `stage48/sim_joint.py` | `stage22/tab_new.py` |
+| Tables 5, 20 (application, 73 days) | `new73.tex`, `new73d.tex` | `stage47/sc/f73_*.json`, `audit/recs_*.pkl`, `app_*/rk_2022.json` | `stage47/main73.py`, `stage49/var73.py sf`, `stage52/extra.py diag` | `stage52/eval.py`, `stage52/tables.py` |
+| Table 21 (coverage) | `coverage.tex` | `stage49/coverage_*.json`, `stage49/recal_*.json` | `stage49/coverage_new.py`, `stage49/recal.py` | `stage49/tab_cov.py` |
+| Table 6 (without stations) | `nostation.tex` | `stage13/`, `stage47/pred_*.csv` | `stage13/nocal_real.py`, `stage47/nosta_check.py` | `stage22/tab_new.py` (numbers from `stage47/eval_nocal.py`, `stage13/eval_sparse_centred.py`) |
+| Table 22 (days not used in developing the procedure) | `confirm.tex` | `stage47/sc/c2_*.json`, `stage26/c1_*.json` | `stage47/main73.py`, `stage52/extra.py sf` | `stage52/eval.py`, `stage52/tables.py` |
+| Table 23 (versions of the shared structure) | `versions.tex` | `stage18`, `stage26`, `stage47` | `stage49/constB_confirm.py` | `stage49/tab_versions.py` |
+| Table 15 (layouts 2 and 3) | `layouts.tex` | `stage48/s{m}_{model}_d{2,3}.json` | `stage48/sim_joint.py` | `stage48/sum_layout.py`, `stage41/tab_layouts.py` |
+| Table 13 (bias ranges other than that of the latent field) | `ranges.tex` | `stage45/rb_*.json` | `stage45/robust_ranges.py B 50 {0,1,2}` | `stage45/tab_ranges.py` |
+| Table 9 (posterior mean) | `nuts.tex` | `sim_checks/nuts_all.json` | `sim_checks/nuts.py` | `paper/gen.py` |
+| Table 18 (combination with Full per data set) | `stack.tex` (and `harm.tex`, quoted in the text of Appendix B) | `sim_shared/p{m}_{model}.json` | `sim_shared/pool_sim.py` | `sim_shared/sum_pool.py`, `paper/mk_tables_extra.py` |
+| Table 19 (check of Theorem 1) | `bound.tex` | as Table 18 | | `theory/oracle_check.py`, `oracle_check2.py`, `tab_bound.py` |
+| Table 24 (application, Full per day) | `real.tex` (and `sparse.tex`, quoted in the text of Appendix C) | `app_*/cvday_2022.json`, `cvsub_2022.json`, `rk_2022.json` | `cvday.py`, `cvsub.py`, `rk.py` | `stack_variants.py`, `cmp_rk.py`, `paper/mk_tables_extra.py` |
+| Not in the draft: error moments of the two predictors | `moments.tex` | as Table 24 | | `theory/abc_real.py`, `tab_moments.py` |
 
 Numbers quoted in the text only:
 
@@ -177,7 +182,7 @@ The code is released under the MIT license (`LICENSE`). The data files are redis
 
 ## Verification
 
-On 23 December 2026 the repository was copied to another location and `./make_tables.sh` was run there: the 23 table files were identical to those used in the draft.
+On 23 December 2026 the repository was copied to another location and `./make_tables.sh` was run there: the 26 table files were identical to those used in the draft.
 From the same copy, one setting of `stage48/sim_joint.py` (L6 20 2) and one fold of `stage47/main73.py` (Colorado, 8 stations, fold 0) reproduced the stored results. The other scripts were not rerun after the paths were made relative.
 
 The joint fits of `stage14` and `stage25` have about 160 parameters; they were continued until the objective changed by less than 0.3 over several hundred evaluations, and the result files record the number of evaluations and whether the optimizer reported convergence.

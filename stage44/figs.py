@@ -9,19 +9,19 @@ C = {'blue': '#257de0', 'orange': '#f47230', 'aqua': '#00b894', 'yellow': '#f2a6
 plt.rcParams.update({'font.size': 9, 'axes.edgecolor': C['grey'], 'axes.labelcolor': C['ink'], 'xtick.color': C['grey'], 'ytick.color': C['grey'], 'axes.spines.top': False, 'axes.spines.right': False, 'font.family': 'serif'})
 FIG = ROOT + 'paper/fig/'; D = ROOT + 'stage42/'
 # ---------------- deviating calibration data, two readings
-V = (0.0, 0.1, 0.25, 0.5, 1.0); ST = {'full': ('restricted ($J$ as calibration data)', C['blue'], 'o', '-'), 'comb': ('combination with $J$ alone', C['aqua'], 's', '--'), 'nocal': ('unrestricted ($J$ as a source)', C['orange'], '^', '-')}
-def ratios(f):
-    R = json.load(open(f))['rows']; M = lambda k: np.mean([q[k] for q in R]); return {k: M(k) / M('oracle') for k in ST}
+V = (0.0, 0.1, 0.25, 0.5, 1.0); ST = {'full': ('fusion, $J$ as calibration data', C['blue'], 'o', '-'), 'comb': ('combination with $J$ alone', C['aqua'], 's', '--'), 'nocal': ('fusion, $J$ as a source', C['orange'], '^', '-'), 'jfield': ('fusion, predicting $X+u_J$', C['yellow'], 'D', '-')}
+def ratios(f, ks): R = json.load(open(f))['rows']; M = lambda k: np.mean([q[k] for q in R]); return {k: M(k) / M('oracle') for k in ks}
+S52 = ROOT + 'stage52/'; OX = json.load(open(S52 + 'oracle_x.json')); K3 = ('full', 'comb', 'nocal')
 fig, axs = plt.subplots(1, 2, figsize=(6.6, 2.8), sharex=True, sharey=True)
-A = [ratios(D + f'mc_L6_v{v}_r0.0.json') for v in V]; B = [A[0]] + [ratios(D + f'mb_L6_v{v}.json') for v in V[1:]]
+A = [{**ratios(D + f'mc_L6_v{v}_r0.0.json', K3), 'jfield': np.mean([q['jfield_X'] for q in json.load(open(S52 + f'jf_L6_v{v}.json'))['rows']]) / OX[f'L6_{v}']} for v in V]; B = [ratios(S52 + f'jf_L6_v{v}.json', K3 + ('jfield',)) for v in V]
 for j, (dat, ttl) in enumerate(((A, 'component is a bias of $J$'), (B, 'component is part of the truth'))):
     ax = axs[j]
     for k, (lab, col, mk, ls) in ST.items(): ax.plot(V, [d[k] for d in dat], ls, marker=mk, c=col, lw=1.4, ms=4.5, label=lab)
-    ax.axhline(1, c=C['grey'], lw=1, ls='--'); ax.set_yscale('log'); ax.set_yticks([1, 1.5, 2]); ax.yaxis.set_major_formatter(matplotlib.ticker.FormatStrFormatter('%g')); ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    ax.axhline(1, c=C['grey'], lw=1, ls='--'); ax.set_yscale('log'); ax.set_yticks([1, 1.5, 2, 2.5]); ax.yaxis.set_major_formatter(matplotlib.ticker.FormatStrFormatter('%g')); ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     ax.set_title(f"({'ab'[j]}) {ttl}", fontsize=8.5, loc='left', color=C['ink']); ax.grid(axis='y', color=C['grid'], lw=.6); ax.set_axisbelow(True); ax.set_xticks(V); ax.set_xticklabels(['0', '0.1', '0.25', '0.5', '1'], fontsize=7.5)
     ax.set_xlabel('variance $v$ of the component specific to $J$')
 axs[0].set_ylabel('MSE / oracle MSE')
-axs[0].set_ylim(.93, 2.3); h, lb = axs[0].get_legend_handles_labels(); fig.legend(h, lb, loc='lower center', ncol=3, frameon=False, fontsize=7.5, bbox_to_anchor=(.5, -.05))
+axs[0].set_ylim(.93, 2.8); h, lb = axs[0].get_legend_handles_labels(); fig.legend(h, lb, loc='lower center', ncol=2, frameon=False, fontsize=7.5, bbox_to_anchor=(.5, -.1))
 fig.tight_layout(rect=(0, .05, 1, 1)); fig.savefig(FIG + 'miscal.pdf', bbox_inches='tight'); fig.savefig(ROOT + 'stage44/miscal.png', dpi=150, bbox_inches='tight'); plt.close(fig)
 # ---------------- regions of the application
 fig, axs = plt.subplots(1, 2, figsize=(6.6, 3.3)); MK = {'ERA5': ('s', C['blue'], 16), 'ERA5-Land': ('.', C['ink'], 14), 'MERRA-2': ('D', C['orange'], 22)}

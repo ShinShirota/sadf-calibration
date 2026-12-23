@@ -1,5 +1,5 @@
-/home/claude/real_co CO 2013 dev 8 2
-/home/claude/real AL 2022 dev 8 3
-/home/claude/real_co CO 2013 dev 8 3
-/home/claude/real AL 2022 dev 8 4
-/home/claude/real_co CO 2013 dev 8 4
+<repository>/real_co CO 2013 dev 8 2
+<repository>/real AL 2022 dev 8 3
+<repository>/real_co CO 2013 dev 8 3
+<repository>/real AL 2022 dev 8 4
+<repository>/real_co CO 2013 dev 8 4

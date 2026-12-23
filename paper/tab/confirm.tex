@@ -1,15 +1,15 @@
-\begin{tabular}{llccccccc}
+\begin{tabular}{llccccccccc}
 \toprule
- & Training & \multicolumn{5}{c}{RMSE ($^\circ$C)} & \multicolumn{2}{c}{Difference in MSE (SE)} \\
-\cmidrule(lr){3-7}\cmidrule(lr){8-9}
-Region & stations & Cal. & Full & Full-S & Cal.+Full & Cal.+Full-S & Full-S $-$ Full & (Cal.+Full-S) $-$ Full-S \\
+ & Training & \multicolumn{4}{c}{alone} & \multicolumn{3}{c}{combined with Cal.} & \multicolumn{2}{c}{Difference in MSE (SE)} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-9}\cmidrule(lr){10-11}
+Region & stations & Cal. & Full & Full-S & $J$ field & Full & Full-S & $J$ field & (a) & (b) \\
 \midrule
-Alabama & 5 & 1.371 & 1.041 & \textbf{1.023} & 1.033 & 1.027 & $-0.038$ ($0.026$) & $+0.010$ ($0.017$) \\
- & 8 & 1.248 & 1.020 & 0.997 & 1.001 & \textbf{0.984} & $-0.048$ ($0.026$) & $-0.026$ ($0.017$) \\
- & all & 0.886 & 0.922 & 0.890 & 0.826 & \textbf{0.822} & $-0.058$ ($0.019$) & $-0.117$ ($0.024$) \\
+Alabama & 5 & 1.371 & 1.041 & 1.023 & \textbf{1.019} & 1.029 & 1.027 & 1.023 & $-0.038$ ($0.026$) & $-0.010$ ($0.017$) \\
+ & 8 & 1.248 & 1.020 & 0.997 & 0.982 & 0.992 & 0.984 & \textbf{0.979} & $-0.048$ ($0.026$) & $-0.009$ ($0.019$) \\
+ & all & 0.886 & 0.922 & 0.890 & 0.860 & 0.833 & \textbf{0.822} & 0.823 & $-0.058$ ($0.019$) & $+0.001$ ($0.010$) \\
 \midrule
-Colorado & 5 & 2.770 & \textbf{2.127} & 2.139 & 2.136 & 2.135 & $+0.052$ ($0.144$) & $-0.016$ ($0.082$) \\
- & 8 & 2.435 & 2.143 & \textbf{2.088} & 2.147 & 2.092 & $-0.232$ ($0.148$) & $+0.015$ ($0.078$) \\
- & all & 1.864 & 2.016 & 1.899 & 1.851 & \textbf{1.791} & $-0.458$ ($0.291$) & $-0.400$ ($0.198$) \\
+Colorado & 5 & 2.770 & 2.127 & 2.139 & \textbf{2.031} & 2.122 & 2.135 & 2.045 & $+0.052$ ($0.144$) & $-0.379$ ($0.131$) \\
+ & 8 & 2.435 & 2.143 & 2.088 & 1.966 & 2.153 & 2.092 & \textbf{1.958} & $-0.232$ ($0.148$) & $-0.541$ ($0.253$) \\
+ & all & 1.864 & 2.016 & 1.899 & 1.619 & 1.871 & 1.791 & \textbf{1.617} & $-0.458$ ($0.291$) & $-0.594$ ($0.394$) \\
 \bottomrule
 \end{tabular}

@@ -11,7 +11,7 @@ for l in G:
 open(T + 'nocalT.tex', 'w').write('\n'.join(L + [r'\bottomrule', r'\end{tabular}']) + '\n')
 for t in (1, 5, 20): print(f"T={t}: groups {Q['L1']['n'][t]}; alpha_max range over models and groups {min(Q[l]['rng'][t][0] for l in G):.2f}-{max(Q[l]['rng'][t][1] for l in G):.2f}; |median/true - 1| max {max(abs(Q[l]['med'][t]/Q[l]['true']-1) for l in G):.3f}; MSE {min(Q[l]['mse'][t] for l in G):.2f}-{max(Q[l]['mse'][t] for l in G):.2f}; rescaled {min(Q[l]['sc'][t] for l in G):.2f}-{max(Q[l]['sc'][t] for l in G):.2f}")
 G2 = {'L6': 'G5', 'L1': 'G1'}
-L = [r'\begin{tabular}{lcccccccc}', r'\toprule', r' & & & \multicolumn{3}{c}{deviation is a bias of $J$} & \multicolumn{3}{c}{deviation is part of the truth} \\', r'\cmidrule(lr){4-6}\cmidrule(lr){7-9}', r'Sources & $v$ & $d_J/(\alpha+v)$ & Restr. & Comb. & Unrestr. & Restr. & Comb. & Unrestr. \\', r'\midrule']
+L = [r'\begin{tabular}{lcccccccc}', r'\toprule', r' & & & \multicolumn{3}{c}{deviation is a bias of $J$} & \multicolumn{3}{c}{deviation is part of the truth} \\', r'\cmidrule(lr){4-6}\cmidrule(lr){7-9}', r'Sources & $v$ & $d_J/(\alpha+v)$ & $J$ cal. & Comb. & $J$ source & $J$ cal. & Comb. & $J$ source \\', r'\midrule']
 def r(f):
     o = json.load(open(f)); R = o['rows']; M = lambda k: np.mean([q[k] for q in R]); return o, [M(k) / M('oracle') for k in ('full', 'comb', 'nocal')], R
 for l in G2:

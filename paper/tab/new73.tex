@@ -1,15 +1,15 @@
-\begin{tabular}{llccccccc}
+\begin{tabular}{llcccccccccc}
 \toprule
- & Training & \multicolumn{6}{c}{RMSE ($^\circ$C)} & Weight on \\
-\cmidrule(lr){3-8}
-Region & stations & Cal. & Full & Full-S & Cal.+Full & Cal.+Full-S & RK & Full-S \\
+ & Training & \multicolumn{4}{c}{alone} & \multicolumn{3}{c}{combined with Cal.} & & \multicolumn{2}{c}{weight on} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-9}\cmidrule(lr){11-12}
+Region & stations & Cal. & Full & Full-S & $J$ field & Full & Full-S & $J$ field & RK & Full-S & $J$ field \\
 \midrule
-Alabama & 5 & 1.243 & 1.038 & 1.008 & 1.006 & \textbf{0.994} & 1.290 & 0.78--0.96 \\
- & 8 & 1.095 & 0.986 & 0.958 & 0.929 & \textbf{0.920} & 1.061 & 0.62--0.92 \\
- & all & 0.820 & 0.866 & 0.841 & 0.769 & \textbf{0.766} & 0.810 & 0.45--0.58 \\
+Alabama & 5 & 1.243 & 1.038 & 1.008 & 1.011 & 1.020 & \textbf{0.994} & 1.008 & 1.290 & 0.78--0.96 & 0.90--1.00 \\
+ & 8 & 1.095 & 0.986 & 0.958 & 0.939 & 0.937 & \textbf{0.920} & \textbf{0.920} & 1.061 & 0.62--0.92 & 0.68--0.95 \\
+ & all & 0.820 & 0.866 & 0.841 & 0.810 & 0.773 & \textbf{0.766} & 0.769 & 0.810 & 0.45--0.58 & 0.51--0.69 \\
 \midrule
-Colorado & 5 & 2.655 & 1.911 & \textbf{1.870} & 1.949 & 1.880 & 2.904 & 0.91--1.00 \\
- & 8 & 2.278 & 1.933 & \textbf{1.866} & 1.951 & 1.870 & 2.440 & 0.81--1.00 \\
- & all & 1.743 & 1.782 & 1.627 & 1.673 & \textbf{1.576} & 1.819 & 0.58--0.77 \\
+Colorado & 5 & 2.655 & 1.911 & 1.870 & \textbf{1.807} & 1.913 & 1.880 & 1.828 & 2.904 & 0.91--1.00 & 0.90--1.00 \\
+ & 8 & 2.278 & 1.933 & 1.866 & 1.785 & 1.938 & 1.870 & \textbf{1.774} & 2.440 & 0.81--1.00 & 0.79--1.00 \\
+ & all & 1.743 & 1.782 & 1.627 & \textbf{1.471} & 1.686 & 1.576 & 1.472 & 1.819 & 0.58--0.77 & 0.71--0.95 \\
 \bottomrule
 \end{tabular}

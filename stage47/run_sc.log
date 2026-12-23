@@ -57,7 +57,7 @@ CO confirm 8 3 73 49s {'f0': 8088.796026017883, 'f': 7020.437800635429, 'nfev': 
 AL confirm 8 4 73 46s {'f0': -2499.7789031217544, 'f': -3539.898150562969, 'nfev': 200, 'success': True, 'msg': 'CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH'}
 CO confirm 8 4 73 44s {'f0': 7566.107390892854, 'f': 6689.115295845913, 'nfev': 215, 'success': True, 'msg': 'CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH'}
 Traceback (most recent call last):
-  File "/home/claude/stage47/main73.py", line 6, in <module>
-    dd, tag, SET, KST, fold = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5]); sys.path.insert(0, dd); HERE = '/home/claude/stage47/'; sys.path.insert(0, HERE); os.chdir(dd)
+  File "<repository>/stage47/main73.py", line 6, in <module>
+    dd, tag, SET, KST, fold = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5]); sys.path.insert(0, dd); HERE = '<repository>/stage47/'; sys.path.insert(0, HERE); os.chdir(dd)
                               ~~~~~~~~^^^
 IndexError: list index out of range
