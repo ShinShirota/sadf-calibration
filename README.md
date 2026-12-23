@@ -1,9 +1,9 @@
 # Code and data for "Bayesian spatial data fusion with correlated source biases: the role of calibration data"
 
-Shinichiro Shirota (Graduate School of Social Data Science, Hitotsubashi University). Draft of 21 December 2026.
+Shinichiro Shirota (Graduate School of Social Data Science, Hitotsubashi University). Draft of 23 December 2026.
 
-This repository reproduces every table and figure of the paper. All results that the tables use are stored, so `./make_tables.sh` regenerates the 22 table files in `paper/tab/`
-in about two minutes without refitting any model (20 are tables of the draft; `harm.tex` and `sparse.tex` are quoted in the text of the appendices, and `moments.tex` is no longer used). The commands that produced the stored results are listed below.
+This repository reproduces every table and figure of the paper. All results that the tables use are stored, so `./make_tables.sh` regenerates the 23 table files in `paper/tab/`
+in about two minutes without refitting any model (21 are tables of the draft; `harm.tex` and `sparse.tex` are quoted in the text of the appendices, and `moments.tex` is no longer used). The commands that produced the stored results are listed below.
 
 All paths are relative to the repository root, which every script finds from its own location. Scripts are run from the folder they are in. Scripts for the application take the
 folder of the region as their first argument (`../app_alabama` or `../app_colorado`).
@@ -29,24 +29,28 @@ The first group has descriptive names; the second group keeps the names of the w
 | `stage10`-`stage12` | Earlier versions of the simulations with a shared structure and without calibration data (superseded by `stage19`, `stage21`, `stage42`; kept because later scripts read some of their results) |
 | `stage13` | Application without stations (`nocal_real.py`, `eval_nocal.py`, `eval_sparse_centred.py`) |
 | `stage14`-`stage17` | Check of the stations as calibration data with separate ranges (`stage14/caltest_real.py`); model with a field specific to the stations and combinations with more candidates |
-| `stage18` | Application with the bias structure shared over days: Full-S and the combination (`full73.py`, `eval73.py`) |
-| `stage19` | Simulation of shared structure and combination, layout 1 (`shared_sim.py`, `sum_shared.py`); weights from other days (`time_split_new.py`) |
-| `stage20` | Coverage of plug-in intervals and intervals with parameter uncertainty (`coverage_new.py`) |
+| `stage18` | Application, two-step version of the shared structure (`full73.py`, `eval73.py`); comparison only, see `stage47` for Full-S |
+| `stage19` | Simulation of shared structure and combination, layout 1, two-step version (superseded by `stage48`, which reads its data sets and starting values) |
+| `stage20` | Two-step version (superseded by `stage49`): coverage of plug-in intervals and intervals with parameter uncertainty (`coverage_new.py`) |
 | `stage21` | Simulations with the structure estimated jointly over replicates: without calibration data and the check of a candidate (`joint_sim.py`) |
 | `stage22` | Table scripts (`tab_new.py`, `tab_extra.py`) |
 | `stage23`, `stage24` | A deviating data set used as calibration data, two readings, 15 groups (superseded by `stage42`) |
 | `stage25` | Check of the stations with a common kernel (`unres_real.py`, `analyse.py`) |
-| `stage26` | The procedure applied to 73 days not used in developing it (`confirm.py`, `confirm_eval.py`) |
+| `stage26` | The two-step version applied to 73 days not used in developing it (`confirm.py`, `confirm_eval.py`) |
 | `stage27` | Mean-plus-deviation decomposition, first version (superseded by `stage40`) |
 | `stage28` | Scoring of Full-S with re-estimated parameters; size of the check with 200 groups |
 | `stage29` | The two predictors of Proposition 4 and their difference, simulation and application (`hedge_sim.py`, `hedge_real.py`) |
+| `stage34` | Models with three fixed ranges: all spatial components scale together over days, or only the latent component varies (`loading_real.py`) |
 | `stage40` | Mean-plus-deviation decomposition with station means adjusted for missing days, and the analysis of why it helps in one region only |
-| `stage41` | Simulation of shared structure and combination on layouts 2 and 3 (`run_layout.py`, `sum_layout.py`, `tab_layouts.py`) |
+| `stage41` | The same on layouts 2 and 3, two-step version (`run_layout.py`); table script `tab_layouts.py` |
 | `stage42` | Larger simulations without calibration data and with a deviating data set (`nocal_more.py`, `miscal_sim.py`, `readingb_sim.py`, `tab42.py`) |
-| `stage43` | Predictive intervals rescaled by leave-one-out residuals (`recal.py`, `tab_cov.py`) |
+| `stage43` | Two-step version: predictive intervals rescaled by leave-one-out residuals (superseded by `stage49`) |
 | `stage44` | Figures 3 and 4 (`figs.py`) |
 | `stage45` | Common-kernel model fitted to biases with other ranges (`robust_ranges.py`, `tab_ranges.py`) |
-| `stage46` | Joint estimate of the shared bias structure against the two-step approximation, quoted in Appendix B (`joint_vs_two.py`, `sum_joint.py`) |
+| `stage46` | Joint estimate with a constant bias covariance (c_t = 1) against the two-step approximation in simulations, quoted in Appendix B (`joint_vs_two.py`, `sum_joint.py`) |
+| `stage47` | **Full-S of the paper**: joint estimate with bias covariance c_t B, equation (4) (`joint.py`, `fit_scaled`). `main73.py` fits the application (`MODEL=scaled`; without it, c_t = 1); final results in `sc/`, those with c_t = 1 in the folder itself. `nosta_check.py`, `eval_nocal.py`, `check_eval.py`: application without stations and check of the stations. `DECISION.md`: record of the choice of the method |
+| `stage48` | Simulations of Section 6.6 with Full-S, three layouts (`sim_joint.py`, `sum_shared.py`, `sum_layout.py`) |
+| `stage49` | Application with Full-S: intervals (`coverage_new.py`, `recal.py`, `tab_cov.py`), scoring (`fs_exact.py`, `fsx_eval.py`), weights from other days (`time_split_new.py`), station field and mean-plus-deviation decomposition (`var73.py`, `alt_eval.py`, `mean_part.py`), versions of the shared structure (`constB_confirm.py`, `tab_versions.py`), other numbers in the text (`misc_eval.py`, `sim_text.py`) |
 
 The notes `SADF_*_note_*.md` in the stage folders record what was done and found at each step.
 
@@ -66,7 +70,7 @@ The result files in `app_colorado/` keep the file names of `app_alabama/` (`cvda
 
 ## Tables and figures
 
-| Item (draft of 21 December 2026) | File in `paper/tab/` | Stored results | Produced by | Written by |
+| Item (draft of 23 December 2026) | File in `paper/tab/` | Stored results | Produced by | Written by |
 |---|---|---|---|---|
 | Table 1 (causes and protections), Figure 1 (workflow) | typed in the manuscript | | | |
 | Table 6 (models) and Figure 5 (design), Appendix B | `models.tex` | none | | `paper/gen.py` |
@@ -78,27 +82,28 @@ The result files in `app_colorado/` keep the file names of `app_alabama/` (`cvda
 | Table 2 (check of a candidate) | `caltest.tex` | `stage21/ts_*.json` | `stage21/joint_sim.py test` | `stage22/tab_new.py` |
 | Figure 3 and Table 11 (deviating data set) | `fig/miscal.pdf`, `miscal.tex` | `stage42/mc_*.json`, `mb_*.json` | `stage42/miscal_sim.py`, `readingb_sim.py` | `stage44/figs.py`, `stage42/tab42.py` |
 | Figure 4 (the two regions) | `fig/regions.pdf` | `app_alabama/data`, `app_colorado/data` | | `stage44/figs.py` |
-| Table 3 (shared structure and combination) | `simshared.tex` | `stage19/s{m}_{model}.json` | `stage19/shared_sim.py` | `stage22/tab_new.py` |
-| Tables 4, 18 (application, 73 days) | `new73.tex`, `new73d.tex` | `stage18/f73_*.json`, `audit/recs_*.pkl`, `app_*/rk_2022.json` | `stage18/full73.py` | `stage18/eval73.py`, `stage22/tab_new.py` |
-| Table 19 (coverage) | `coverage.tex` | `stage20/coverage_*.json`, `stage43/recal_*.json` | `stage20/coverage_new.py`, `stage43/recal.py` | `stage43/tab_cov.py` |
-| Table 5 (without stations) | `nostation.tex` | `stage13/` | `stage13/nocal_real.py` | `stage22/tab_new.py` (numbers from `stage13/eval_nocal.py`, `eval_sparse_centred.py`) |
-| Table 20 (days not used in developing the procedure) | `confirm.tex` | `stage26/` | `stage26/confirm.py` | `stage26/confirm_eval.py`, `stage22/tab_extra.py` |
-| Table 12 (layouts 2 and 3) | `layouts.tex` | `stage41/s{m}_{model}_d{2,3}.json` | `stage41/run_layout.py` | `stage41/sum_layout.py`, `tab_layouts.py` |
+| Table 3 (shared structure and combination) | `simshared.tex` | `stage48/s{m}_{model}_d1.json` | `stage48/sim_joint.py` | `stage22/tab_new.py` |
+| Tables 4, 18 (application, 73 days) | `new73.tex`, `new73d.tex` | `stage47/sc/f73_*.json`, `audit/recs_*.pkl`, `app_*/rk_2022.json` | `stage47/main73.py` | `stage47/sc/eval73.py`, `stage22/tab_new.py` |
+| Table 19 (coverage) | `coverage.tex` | `stage49/coverage_*.json`, `stage49/recal_*.json` | `stage49/coverage_new.py`, `stage49/recal.py` | `stage49/tab_cov.py` |
+| Table 5 (without stations) | `nostation.tex` | `stage13/`, `stage47/pred_*.csv` | `stage13/nocal_real.py`, `stage47/nosta_check.py` | `stage22/tab_new.py` (numbers from `stage47/eval_nocal.py`, `stage13/eval_sparse_centred.py`) |
+| Table 20 (days not used in developing the procedure) | `confirm.tex` | `stage47/sc/c2_*.json`, `stage26/c1_*.json` | `stage47/main73.py` | `stage47/sc/confirm_eval.py`, `stage22/tab_extra.py` |
+| Table 21 (versions of the shared structure) | `versions.tex` | `stage18`, `stage26`, `stage47` | `stage49/constB_confirm.py` | `stage49/tab_versions.py` |
+| Table 12 (layouts 2 and 3) | `layouts.tex` | `stage48/s{m}_{model}_d{2,3}.json` | `stage48/sim_joint.py` | `stage48/sum_layout.py`, `stage41/tab_layouts.py` |
 | Table 14 (bias ranges other than that of the latent field) | `ranges.tex` | `stage45/rb_*.json` | `stage45/robust_ranges.py B 50 {0,1,2}` | `stage45/tab_ranges.py` |
 | Table 15 (posterior mean) | `nuts.tex` | `sim_checks/nuts_all.json` | `sim_checks/nuts.py` | `paper/gen.py` |
 | Table 16 (combination with Full per data set) | `stack.tex` (and `harm.tex`, quoted in the text of Appendix B) | `sim_shared/p{m}_{model}.json` | `sim_shared/pool_sim.py` | `sim_shared/sum_pool.py`, `paper/mk_tables_extra.py` |
 | Table 17 (check of Theorem 1) | `bound.tex` | as Table 16 | | `theory/oracle_check.py`, `oracle_check2.py`, `tab_bound.py` |
-| Table 21 (application, Full per day) | `real.tex` (and `sparse.tex`, quoted in the text of Appendix C) | `app_*/cvday_2022.json`, `cvsub_2022.json`, `rk_2022.json` | `cvday.py`, `cvsub.py`, `rk.py` | `stack_variants.py`, `cmp_rk.py`, `paper/mk_tables_extra.py` |
-| Not in the draft: error moments of the two predictors | `moments.tex` | as Table 21 | | `theory/abc_real.py`, `tab_moments.py` |
+| Table 22 (application, Full per day) | `real.tex` (and `sparse.tex`, quoted in the text of Appendix C) | `app_*/cvday_2022.json`, `cvsub_2022.json`, `rk_2022.json` | `cvday.py`, `cvsub.py`, `rk.py` | `stack_variants.py`, `cmp_rk.py`, `paper/mk_tables_extra.py` |
+| Not in the draft: error moments of the two predictors | `moments.tex` | as Table 22 | | `theory/abc_real.py`, `tab_moments.py` |
 
 Numbers quoted in the text only:
 
 | Text | Scripts and results |
 |---|---|
-| Section 7.2, check of the stations | `stage14/caltest_real.py` (separate ranges), `stage25/unres_real.py`, `stage25/analyse.py` (common kernel); `stage29/hedge_real.py` (difference between the two predictors) |
-| Section 7.6, model with a field specific to the stations, more candidates | `stage14/cv_stationfield.py`, `stage15`, `stage16`, `stage17` |
-| Section 7.6, weights from other days; scoring of Full-S | `stage19/time_split_new.py`; `stage28/fs_exact.py`, `fsx_eval.py` |
-| Section 7.6, persistent differences and the mean-plus-deviation decomposition | `stage40/share.py`, `missing.py`, `persist2.py`, `paired.py`, `where.py`, `daypart.py`, `daypart2.py` |
+| Section 7.2, check of the stations | `stage47/nosta_check.py`, `check_eval.py` (starting values from `stage14`, `stage25`); `stage34/loading_real.py` (all components scaling together against a varying latent component only) |
+| Section 7.6, model with a field specific to the stations, more candidates | `stage49/var73.py`, `alt_eval.py`, `misc_eval.py`; version fitted per day: `stage14/cv_stationfield.py`, `stage16` |
+| Section 7.6, weights from other days; scoring of Full-S | `stage49/time_split_new.py`, `fs_exact.py`, `fsx_eval.py` |
+| Section 7.6, persistent differences and the mean-plus-deviation decomposition | `stage49/var73.py`, `alt_eval.py`, `mean_part.py`; `stage40/share.py`, `missing.py`, `persist2.py`, `paired.py`, `where.py`, `daypart.py`, `daypart2.py` |
 | Section 6.4, persistent bias and the check | `stage28/` |
 | Section 6.5, estimate of the mean squared difference | `stage29/hedge_sim.py`, `hedge_sum.py` |
 | Local errors, other station subsets, no ERA5, exact leave-one-out, MERRA-2 only (appendices) | `audit/`, `app_*/cvsub2_k{5,8}.json`, `app_alabama/noera5_2022.json` |
@@ -148,6 +153,11 @@ cd stage13;  python3 nocal_real.py R perday           # fusion of the products w
 cd stage14;  python3 caltest_real.py ../app_alabama AL H0 1 - 300   # also H1 and Colorado; resumes from the stored state until converged
 cd stage25;  python3 unres_real.py ../app_alabama AL H0 1 - 300     # common kernel; likewise
 cd stage26;  python3 confirm.py ../app_alabama AL 2022 1            # days not used in developing the procedure; phases 1 and 2, resumable; then python3 confirm_eval.py
+cd stage47;  MODEL=scaled python3 main73.py ../app_alabama AL {main,confirm} {0,5,8} {0,...,4}   # Full-S for one fold, 73 days (-> parts_sc/); without MODEL: c_t = 1 (-> parts/); SDC=2: prior sd 2 (-> parts_sc2/)
+cd stage47;  python3 nosta_check.py ../app_alabama AL {nosta,H0com,H1com,H0sep,H1sep}            # without stations; check of the stations
+cd stage48;  python3 sim_joint.py {L} {m} {1,2,3}                                                # Section 6.6, one setting and layout
+cd stage49;  python3 coverage_new.py ../app_alabama AL; python3 recal.py ../app_alabama AL; python3 fs_exact.py ../app_alabama AL 2
+cd stage49;  python3 var73.py ../app_alabama AL 2022 {sf,dev} {0,5,8} {0,...,4}                    # station field; mean plus deviations
 cd stage40;  python3 persist2.py ../app_alabama AL 2022 1 ; python3 persist2.py ../app_alabama AL 2022 2   # mean-plus-deviation decomposition (phase 1 resumable, about 90 minutes per region)
 ```
 
@@ -167,7 +177,7 @@ The code is released under the MIT license (`LICENSE`). The data files are redis
 
 ## Verification
 
-On 21 December 2026 the repository was copied to another location and `./make_tables.sh` was run there: the 22 table files were identical to those used in the draft.
-From the same copy, `stage41/run_layout.py L6 100 20 2` and `stage43/recal.py ../app_alabama AL` reproduced the stored results. The other scripts were not rerun after the paths were made relative.
+On 23 December 2026 the repository was copied to another location and `./make_tables.sh` was run there: the 23 table files were identical to those used in the draft.
+From the same copy, one setting of `stage48/sim_joint.py` (L6 20 2) and one fold of `stage47/main73.py` (Colorado, 8 stations, fold 0) reproduced the stored results. The other scripts were not rerun after the paths were made relative.
 
 The joint fits of `stage14` and `stage25` have about 160 parameters; they were continued until the objective changed by less than 0.3 over several hundred evaluations, and the result files record the number of evaluations and whether the optimizer reported convergence.

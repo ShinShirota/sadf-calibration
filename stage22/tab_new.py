@@ -4,7 +4,7 @@ import json, numpy as np
 T = ROOT + 'paper/tab/'; G = {'L1': 'G1', 'L2b': 'G2', 'L4': 'G3', 'L5': 'G4', 'L6': 'G5', 'L3b': 'G6'}
 def w(name, lines): open(T + name, 'w').write('\n'.join(lines) + '\n'); print(name, len(lines))
 # --- application, 73 days
-E = json.load(open(ROOT + 'stage18/eval73.json')); L = [r'\begin{tabular}{llccccccc}', r'\toprule', r' & Training & \multicolumn{6}{c}{RMSE ($^\circ$C)} & Weight on \\', r'\cmidrule(lr){3-8}', r'Region & stations & Cal. & Full & Full-S & Cal.+Full & Cal.+Full-S & RK & Full-S \\', r'\midrule']
+E = json.load(open(ROOT + 'stage47/sc/eval73.json')); L = [r'\begin{tabular}{llccccccc}', r'\toprule', r' & Training & \multicolumn{6}{c}{RMSE ($^\circ$C)} & Weight on \\', r'\cmidrule(lr){3-8}', r'Region & stations & Cal. & Full & Full-S & Cal.+Full & Cal.+Full-S & RK & Full-S \\', r'\midrule']
 L2 = [r'\begin{tabular}{llcccc}', r'\toprule', r' & Training & Full-S & (Cal.+Full-S) & (Cal.+Full-S) & (Cal.+Full-S) \\', r'Region & stations & $-$ Full & $-$ (Cal.+Full) & $-$ Cal. & $-$ Full-S \\', r'\midrule']
 for reg, nm in (('AL', 'Alabama'), ('CO', 'Colorado')):
     for i, k in enumerate(('5', '8', '0')):
@@ -36,7 +36,7 @@ for l, (g, desc) in D.items():
     if l == 'L6': L.append(r'\midrule')
 w('caltest.tex', L + [r'\bottomrule', r'\end{tabular}'])
 # --- simulations: shared structure and the combination
-S = json.load(open(ROOT + 'stage19/shared_sim_numbers.json')); print(list(S)[:40]); print(S['L1_m10'])
+S = json.load(open(ROOT + 'stage48/shared_sim_numbers.json')); print(list(S)[:40]); print(S['L1_m10'])
 assert abs(S['H5_m20']['full'] - 1.43) < .01 and abs(S['H2_m20']['full'] - .90) < .01
 HN = {'H5': r'$\lambda=0.3$', 'H2': r'$\lambda=0.5$', 'H3': 'bias SD varies', 'H4': 'step', 'H6': 'bumps'}
 L = [r'\begin{tabular}{l' + 'cccc' * 3 + '}', r'\toprule', r' & \multicolumn{4}{c}{$m=10$} & \multicolumn{4}{c}{$m=20$} & \multicolumn{4}{c}{$m=50$} \\', r'\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}', 'Model' + ' & F & Fs & C+F & C+Fs' * 3 + r' \\', r'\midrule']
@@ -48,7 +48,7 @@ for l in list(G) + list(HN):
     if l == 'L3b': L.append(r'\midrule')
 w('simshared.tex', L + [r'\bottomrule', r'\end{tabular}'])
 L = [r'\begin{tabular}{lcc}', r'\toprule', r' & Alabama & Colorado \\', r'\midrule']
-for a, b, c in (('Fusion of the three products, per day', '0.983 (0.95)', '1.838 (1.00)'), ('Fusion of the three products, shared structure', '0.986 (0.92)', '1.741 (1.01)'), ('Mean of the three products', '1.075 (0.87)', '3.146 (0.58)'), ('Mean of the three products, elevation-adjusted', '1.071 (0.88)', '1.880 (0.95)'), ('Best single product, elevation-adjusted', '1.103', '2.058'), ('', '', ''),
+for a, b, c in (('Fusion of the three products, per day', '0.983 (0.95)', '1.838 (1.00)'), ('Fusion of the three products, shared structure', '0.953 (0.97)', '1.817 (1.00)'), ('Mean of the three products', '1.075 (0.87)', '3.146 (0.58)'), ('Mean of the three products, elevation-adjusted', '1.071 (0.88)', '1.880 (0.95)'), ('Best single product, elevation-adjusted', '1.103', '2.058'), ('', '', ''),
                 ('Full with 5 stations', '1.021', '1.893'), ('Full with 8 stations', '0.974', '1.922'), ('Full with all training stations', '0.865 (1.00)', '1.781 (1.00)'), ('Calibration data alone, 5 stations', '1.205', '2.633'), ('Calibration data alone, 8 stations', '1.066', '2.251'), ('Calibration data alone, all training stations', '0.816 (0.98)', '1.735 (0.99)')):
     L.append(r'\midrule' if not a else f'{a} & {b} & {c} \\\\')
 w('nostation.tex', L + [r'\bottomrule', r'\end{tabular}'])

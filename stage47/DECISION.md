@@ -1,0 +1,2 @@
+2026-12-23. Method fixed before looking at the confirmation days: joint penalised likelihood, B_t = c_t B, log c_t ~ N(0,1) independent, LKJ(2) on R.
+Reasons: likelihood (objective better by 700-860 than with constant B, both regions) and the variation of the bias size over days. The held-out results of the 73 analysed days had been seen for the two-step, constant-B and scaled versions; the confirmation days had been seen for the two-step version only.
