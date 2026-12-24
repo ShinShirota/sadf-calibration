@@ -1,9 +1,9 @@
 # Code and data for "Calibration data in spatial data fusion with correlated source biases: checking, choosing the target, and combining"
 
-Shinichiro Shirota (Graduate School of Social Data Science, Hitotsubashi University). Draft of 23 December 2026.
+Shinichiro Shirota (Graduate School of Social Data Science, Hitotsubashi University). arXiv:2612.39035 (stat.ME), version of 23 December 2026: https://arxiv.org/abs/2612.39035
 
 This repository reproduces every table and figure of the paper. All results that the tables use are stored, so `./make_tables.sh` regenerates the 26 table files in `paper/tab/`
-in about two minutes without refitting any model (23 are tables of the draft; `harm.tex` and `sparse.tex` are quoted in the text of the appendices, and `moments.tex` is no longer used). The commands that produced the stored results are listed below.
+in about two minutes without refitting any model (23 are tables of the paper; `harm.tex` and `sparse.tex` are quoted in the text of the appendices, and `moments.tex` is no longer used). The commands that produced the stored results are listed below.
 
 All paths are relative to the repository root, which every script finds from its own location. Scripts are run from the folder they are in. Scripts for the application take the
 folder of the region as their first argument (`../app_alabama` or `../app_colorado`).
@@ -73,7 +73,7 @@ The result files in `app_colorado/` keep the file names of `app_alabama/` (`cvda
 
 ## Tables and figures
 
-| Item (draft of 23 December 2026) | File in `paper/tab/` | Stored results | Produced by | Written by |
+| Item (arXiv version 1) | File in `paper/tab/` | Stored results | Produced by | Written by |
 |---|---|---|---|---|
 | Table 1 (what the sources determine), Figure 1 (workflow) | typed in the manuscript | | | |
 | Table 7 (models) and Figure 5 (design), Appendix B | `models.tex` | none | | `paper/gen.py` |
@@ -99,7 +99,7 @@ The result files in `app_colorado/` keep the file names of `app_alabama/` (`cvda
 | Table 18 (combination with Full per data set) | `stack.tex` (and `harm.tex`, quoted in the text of Appendix B) | `sim_shared/p{m}_{model}.json` | `sim_shared/pool_sim.py` | `sim_shared/sum_pool.py`, `paper/mk_tables_extra.py` |
 | Table 19 (check of Theorem 1) | `bound.tex` | as Table 18 | | `theory/oracle_check.py`, `oracle_check2.py`, `tab_bound.py` |
 | Table 24 (application, Full per day) | `real.tex` (and `sparse.tex`, quoted in the text of Appendix C) | `app_*/cvday_2022.json`, `cvsub_2022.json`, `rk_2022.json` | `cvday.py`, `cvsub.py`, `rk.py` | `stack_variants.py`, `cmp_rk.py`, `paper/mk_tables_extra.py` |
-| Not in the draft: error moments of the two predictors | `moments.tex` | as Table 24 | | `theory/abc_real.py`, `tab_moments.py` |
+| Not in the paper: error moments of the two predictors | `moments.tex` | as Table 24 | | `theory/abc_real.py`, `tab_moments.py` |
 
 Numbers quoted in the text only:
 
@@ -176,13 +176,27 @@ cd stage40;  python3 persist2.py ../app_alabama AL 2022 1 ; python3 persist2.py 
 
 Files: `ref_*.csv` (station id, coordinates, elevation), `ref_daily_*.csv` (station, date, tmax), `era5_daily_*.csv` and `merra2_daily_*.csv` (product, cell centre, cell elevation, date, tmax).
 
+## Citation
+
+```
+@misc{shirota2026calibration,
+  author        = {Shirota, Shinichiro},
+  title         = {Calibration data in spatial data fusion with correlated source biases: checking, choosing the target, and combining},
+  year          = {2026},
+  eprint        = {2612.39035},
+  archivePrefix = {arXiv},
+  primaryClass  = {stat.ME},
+  url           = {https://arxiv.org/abs/2612.39035}
+}
+```
+
 ## License
 
 The code is released under the MIT license (`LICENSE`). The data files are redistributed under the terms of their sources: ERA5 and ERA5-Land values obtained through the Open-Meteo historical weather API (CC BY 4.0; contains modified Copernicus Climate Change Service information), MERRA-2 values from the NASA POWER project, and station data from GHCN-Daily (NOAA National Centers for Environmental Information).
 
 ## Verification
 
-On 23 December 2026 the repository was copied to another location and `./make_tables.sh` was run there: the 26 table files were identical to those used in the draft.
+On 23 December 2026 the repository was copied to another location and `./make_tables.sh` was run there: the 26 table files were identical to those used in the paper.
 From the same copy, one setting of `stage48/sim_joint.py` (L6 20 2) and one fold of `stage47/main73.py` (Colorado, 8 stations, fold 0) reproduced the stored results. The other scripts were not rerun after the paths were made relative.
 
 The joint fits of `stage14` and `stage25` have about 160 parameters; they were continued until the objective changed by less than 0.3 over several hundred evaluations, and the result files record the number of evaluations and whether the optimizer reported convergence.
